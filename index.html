@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tesla Motors Dealership</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="data/inventory.js"></script>
+</head>
+<body class="bg-neutral-950 text-white">
+
+  <!-- NAVBAR (sits on top of the hero) -->
+  <header class="absolute inset-x-0 top-0 z-50 bg-gradient-to-b from-black/80 via-black/40 to-transparent">
+    <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main">
+
+      <a href="#" class="flex items-center gap-4">
+        <svg class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 5.4 14.9 2c3.3 0 6.3.6 9.1 2.4l-1 2.1c-2.3-1-4.5-1.5-7-1.6L12 22 8.9 4.9c-2.5.1-4.7.6-7 1.6L1 4.4C3.7 2.6 6.7 2 10 2l2 3.4Z"/>
+        </svg>
+        <span class="flex flex-col items-center leading-none">
+          <span class="text-sm font-semibold tracking-[0.2em]">TESLA MOTORS</span>
+          <span class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">DEALERSHIP</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center gap-10 text-sm md:flex">
+        <li><a href="home.html" aria-current="page" class="border-b-2 border-red-600 pb-1 text-white">Home</a></li>
+        <li><a href="inventory.html" class="pb-1 text-neutral-300 transition hover:text-white">Inventory</a></li>
+        <li><a href="about.html" class="pb-1 text-neutral-300 transition hover:text-white">About Us</a></li>
+        <li><a href="contact.html" class="pb-1 text-neutral-300 transition hover:text-white">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-5">
+        <button id="searchBtn" type="button" aria-label="Search" aria-expanded="false"
+                class="rounded p-1 transition hover:text-neutral-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+        <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel"
+                class="rounded p-1 transition hover:text-neutral-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="searchPanel" class="hidden border-t border-white/10 bg-neutral-900/95 px-5 py-3 sm:px-8">
+      <form class="mx-auto flex max-w-7xl items-center gap-3" role="search" onsubmit="event.preventDefault()">
+        <input id="searchInput" type="search" placeholder="Search inventory"
+               class="w-full rounded-md border border-white/20 bg-transparent px-4 py-2 text-sm placeholder-neutral-500 focus:border-white focus:outline-none" />
+        <button type="submit" class="rounded-md bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-neutral-200">Search</button>
+      </form>
+    </div>
+
+    <div id="menuPanel" class="hidden border-t border-white/10 bg-neutral-900/95 md:hidden">
+      <ul class="flex flex-col px-5 py-2 text-sm sm:px-8">
+        <li><a href="home.html" class="block py-3 text-white">Home</a></li>
+        <li><a href="inventory.html" class="block py-3 text-neutral-300 hover:text-white">Inventory</a></li>
+        <li><a href="about.html" class="block py-3 text-neutral-300 hover:text-white">About Us</a></li>
+        <li><a href="contact.html" class="block py-3 text-neutral-300 hover:text-white">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="relative h-[90vh] min-h-[560px] w-full overflow-hidden bg-neutral-900" aria-roledescription="carousel" aria-label="Featured">
+
+    <!-- Slides (images are injected by JS) -->
+    <div id="slides" class="absolute inset-0"></div>
+
+    <!-- Dark overlays so the text stays readable -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 to-transparent"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-5 pt-16 sm:px-8">
+      <h1 class="max-w-xl text-4xl leading-tight sm:text-5xl md:text-6xl">
+        <span class="font-semibold">Experience</span> <span class="font-light">the</span><br />
+        <span class="font-semibold">Future</span> <span class="font-light">of</span> <span class="font-semibold">Driving</span>
+      </h1>
+
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-neutral-300 sm:text-base">
+        Discover premium Tesla electric vehicles and find the perfect car for your next journey.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="inventory.html"
+           class="inline-flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          Explore Inventory
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="contact.html"
+           class="inline-flex items-center rounded-full border border-white/40 px-6 py-3 text-sm font-medium text-white transition hover:border-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          Contact Us
+        </a>
+      </div>
+    </div>
+
+    <!-- Slider controls -->
+    <div class="absolute bottom-8 left-0 z-10 w-full">
+      <div class="mx-auto flex max-w-7xl items-center gap-6 px-5 sm:px-8">
+        <span id="counter" class="text-xs tabular-nums tracking-wider text-neutral-300" aria-live="polite">01 / 01</span>
+        <div class="flex items-center gap-4">
+          <button id="prevBtn" type="button" aria-label="Previous slide"
+                  class="rounded p-1 text-neutral-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <button id="nextBtn" type="button" aria-label="Next slide"
+                  class="rounded p-1 text-neutral-300 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED VEHICLES -->
+  <section id="featured" class="bg-neutral-950 py-12">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="mb-2 block h-0.5 w-5 bg-red-600"></span>
+          <h2 class="text-2xl font-semibold sm:text-3xl">Vehicle Inventory</h2>
+          <p class="mt-1 text-sm text-neutral-400">Browse current models, historical variants, and performance editions.</p>
+        </div>
+        <a href="inventory.html" class="inline-flex shrink-0 items-center gap-2 text-sm text-white transition hover:text-neutral-300">
+          View All Vehicles
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="categoryTabs" class="mt-8 flex flex-wrap items-center gap-2 border-b border-white/10 pb-4"></div>
+
+      <!-- Results stats and status bar -->
+      <div class="mt-4 flex items-center justify-between text-xs text-neutral-400">
+        <span id="resultsCount">Showing vehicles...</span>
+        <button id="clearFiltersBtn" type="button" class="hidden font-medium text-red-500 transition hover:text-red-400 hover:underline">
+          Reset filters
+        </button>
+      </div>
+
+      <!-- Cards are rendered from the inventory dataset -->
+      <div id="vehicleGrid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      <div id="noResults" class="hidden py-16 text-center text-sm text-neutral-400">
+        No vehicles found matching your criteria.
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 bg-neutral-950">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-sm font-semibold tracking-[0.2em]">TESLA MOTORS</p>
+        <p class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">DEALERSHIP</p>
+        <p class="mt-4 max-w-sm text-sm text-neutral-400">Discover premium electric vehicles and find the right Tesla for your next journey.</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-neutral-300">
+          <li><a href="home.html" class="transition hover:text-white">Home</a></li>
+          <li><a href="inventory.html" class="transition hover:text-white">Inventory</a></li>
+          <li><a href="about.html" class="transition hover:text-white">About Us</a></li>
+          <li><a href="contact.html" class="transition hover:text-white">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-7xl px-5 py-4 text-xs text-neutral-500 sm:px-8">&copy; 2026 Tesla Motors Dealership. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Navbar toggles ---------- */
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    const searchBtn = document.getElementById('searchBtn');
+    const searchPanel = document.getElementById('searchPanel');
+    const searchInput = document.getElementById('searchInput');
+
+    function toggle(btn, panel) {
+      const open = panel.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', open);
+      return open;
+    }
+    menuBtn.addEventListener('click', () => {
+      searchPanel.classList.add('hidden');
+      searchBtn.setAttribute('aria-expanded', false);
+      toggle(menuBtn, menuPanel);
+    });
+    searchBtn.addEventListener('click', () => {
+      menuPanel.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', false);
+      if (toggle(searchBtn, searchPanel)) searchInput.focus();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        menuPanel.classList.add('hidden');
+        searchPanel.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', false);
+        searchBtn.setAttribute('aria-expanded', false);
+      }
+    });
+
+    /* ---------- Hero slider ---------- */
+    // Put your own images in an /images folder (or change these paths)
+    const images = [
+      'images/image.png',
+    ];
+
+    const slidesEl = document.getElementById('slides');
+    const counter = document.getElementById('counter');
+    let current = 0;
+    let timer;
+
+    const slideEls = images.map((src, i) => {
+      const el = document.createElement('div');
+      el.className = 'absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ' + (i === 0 ? 'opacity-100' : 'opacity-0');
+      el.style.backgroundImage = `url('${src}')`;
+      slidesEl.appendChild(el);
+      return el;
+    });
+
+    function show(index) {
+      current = (index + images.length) % images.length;
+      slideEls.forEach((el, i) => {
+        el.classList.toggle('opacity-100', i === current);
+        el.classList.toggle('opacity-0', i !== current);
+      });
+      const pad = (n) => String(n).padStart(2, '0');
+      counter.textContent = `${pad(current + 1)} / ${pad(images.length)}`;
+    }
+
+    function startAuto() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      stopAuto();
+      timer = setInterval(() => show(current + 1), 6000);
+    }
+    function stopAuto() { clearInterval(timer); }
+
+    document.getElementById('nextBtn').addEventListener('click', () => { show(current + 1); startAuto(); });
+    document.getElementById('prevBtn').addEventListener('click', () => { show(current - 1); startAuto(); });
+
+    const hero = document.getElementById('hero');
+    hero.addEventListener('mouseenter', stopAuto);
+    hero.addEventListener('mouseleave', startAuto);
+
+    startAuto();
+
+    /* ---------- Vehicle catalog and inventory ---------- */
+    const catalog = window.TESLA_CATALOG || {
+      categories: [
+        { id: "all", name: "All Vehicles" },
+        { id: "sedans", name: "Sedans" },
+        { id: "suvs", name: "SUVs" },
+        { id: "pickup-trucks", name: "Pickup trucks" },
+        { id: "sports-cars", name: "Sports cars" },
+        { id: "commercial", name: "Commercial vehicles" }
+      ]
+    };
+
+    const inventory = window.TESLA_INVENTORY || [
+      { id: 'TS001', brand: 'Tesla', model: 'Model 3', variant: 'Long Range AWD', year: 2024, category: 'Sedans', price: 35000, mileage: 12000, condition: 'Used', availability: 'Available', images: ['https://images.openai.com/static-rsc-4/affvS8Z6TBLk6bAxxCbZIcCfI0o_YyTYUQtRaMR1lxLa_Cw2J1OZBDMWYqTgu5S2X6j5ZlSewhyo4kHK4SrmCK_nBWK4fzU4Qx1S343Vl-LKN-XRqTQ_aCH-847L965Vqywe7fyW20g5SSP9C5gaL6PnEWU7dpCGkQmLGFsho-s?purpose=inline'] },
+      { id: 'TS002', brand: 'Tesla', model: 'Model 3', variant: 'Long Range AWD', year: 2021, category: 'Sedans', price: 23900, mileage: 39500, condition: 'Used', availability: 'Available', images: ['https://images.openai.com/static-rsc-4/affvS8Z6TBLk6bAxxCbZIcCfI0o_YyTYUQtRaMR1lxLa_Cw2J1OZBDMWYqTgu5S2X6j5ZlSewhyo4kHK4SrmCK_nBWK4fzU4Qx1S343Vl-LKN-XRqTQ_aCH-847L965Vqywe7fyW20g5SSP9C5gaL6PnEWU7dpCGkQmLGFsho-s?purpose=inline'] },
+      { id: 'TS003', brand: 'Tesla', model: 'Model S', variant: 'Model S Plaid', year: 2024, category: 'Sedans', price: 84900, mileage: 6200, condition: 'Used', availability: 'Available', images: ['https://images.openai.com/static-rsc-4/QcHHH8p02i2M7qmysCiXp7RL76bpc19DopoB2rDcS8AVCUrUGLNFs03fiyFbdLbSlLqU128KHe-S4QuQ9_w4Sy8Bler0O-t22De0Q7etgN0VxWzJMjPi3OxnqTsOwLQeRxExz3i9gCPS8HI56IM8cjfRXIlt824E7rIGs32fGMc?purpose=inline'] },
+      { id: 'TS004', brand: 'Tesla', model: 'Model X', variant: 'Model X Long Range', year: 2023, category: 'SUVs', price: 72500, mileage: 14800, condition: 'Used', availability: 'Available', images: ['https://images.openai.com/static-rsc-4/RZlOrOj0we8oB1LCojLMKvTAvT8yYiK0zwula26XC2kTRntLVAe3q9qI7h6Lcbw6ytXkW00vHPNmGgFeBcM99up4ZurY9DGjR_VZlQvkyuVm-mg_rXdYQLAHKz20u6bfDAT0KaNjweIYq7CHUoqwZIAn_qYb2kCp2vXMY3Tyn2A?purpose=inline'] },
+      { id: 'TS005', brand: 'Tesla', model: 'Model Y', variant: 'Model Y Long Range', year: 2024, category: 'SUVs', price: 44800, mileage: 9100, condition: 'Used', availability: 'Available', images: ['https://images.openai.com/static-rsc-4/R50SaPYBhizJvVoh7WrghO5B6MtYnjw3B3kpYeJy5Wi0Kn6Sj-jh2mfdmjgOqOabWmoI_QwBQwL-l3Di-gU6IBIG6PzWGyPrAheDpkXwU6hKC39Y2xr5t6aoTy1ssvJwXq7ZouhdCzZjgWSrsTojq8151NQEfzMFyZ4Dg3718LY?purpose=inline'] },
+      { id: 'TS006', brand: 'Tesla', model: 'Cybertruck', variant: 'Cybertruck Cyberbeast', year: 2024, category: 'Pickup trucks', price: 104900, mileage: 3400, condition: 'Used', availability: 'Available', images: ['https://images.openai.com/static-rsc-4/Gs7kBXKXkk6XY-9BfuldIFV2NfyYKSWGtsQFspOtZChtEqHY17aVVDthWERY3cWlFSqARhREv0wNQFfDiw32xcrELI8_G9syjTHE4O7S4evvYPGJqO4V2rViW4218SrVPawq2QqD_8rhWN7IaxxZ-6DQmWwa_biNNYXvVZmhLGs?purpose=inline'] },
+      { id: 'TS007', brand: 'Tesla', model: 'Roadster', variant: 'Roadster Sport', year: 2010, category: 'Sports cars', price: 118000, mileage: 16500, condition: 'Used', availability: 'Available', images: ['https://images.openai.com/static-rsc-4/cMKHOW07NsPfEduZ0t_-SuN_hL6qffwkM9R8LqGbcj4T2yS-ool3sTKCjMNK6ZB20HMXjpBkiaAqwlTS2BrRWoyGrdXz12dcVMnxhpAb4WjGs_xOCfZLJLXjKuj6BwrJ0_zrNPjU77olTMgOEuI7Uk-4khaMABqFlsowUPS3c-w?purpose=inline'] },
+      { id: 'TS008', brand: 'Tesla', model: 'Semi', variant: 'Standard Commercial Semi', year: 2025, category: 'Commercial vehicles', price: 220000, mileage: 500, condition: 'New', availability: 'Reserved', images: ['https://images.openai.com/static-rsc-4/mbU8ZmLLw5bXkH-ba_JtgSn3x9aSCLwrE2NNTAHYEe_b6PRzwNtFOujcD4cqYtQLhjI8Dvgr1d2b2bYj3XHKKeXDPgu2gbSJ_-vOkxqJ5hsHMbGVzFsiwhcJ7vid9iiS7KslaihDjIbZbj4Xryi-XcrTu75uX-4ui_KoEV96ld4?purpose=inline'] }
+    ];
+
+    const gaugeIcon = `<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3"/></svg>`;
+    const infoIcon  = `<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>`;
+    const money = (n) => '$' + Number(n).toLocaleString('en-US');
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    const categoryTabs = document.getElementById('categoryTabs');
+    const vehicleGrid = document.getElementById('vehicleGrid');
+    const noResults = document.getElementById('noResults');
+    const resultsCount = document.getElementById('resultsCount');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+    const viewAllBtn = document.getElementById('viewAllBtn');
+
+    // Build category tabs
+    function renderCategoryTabs() {
+      categoryTabs.innerHTML = catalog.categories.map((cat) => {
+        const isActive = activeCategory === cat.name || (activeCategory === 'all' && (cat.id === 'all' || cat.name === 'All Vehicles'));
+        return `
+          <button type="button" data-category="${cat.name}"
+                  class="rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                    isActive
+                      ? 'bg-white text-black font-semibold'
+                      : 'bg-neutral-900 text-neutral-300 hover:bg-neutral-800 hover:text-white border border-white/10'
+                  }">
+            ${cat.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Render vehicles matching the active filter and search query
+    function renderInventory() {
+      const filtered = inventory.filter((v) => {
+        const matchesCategory =
+          activeCategory === 'all' ||
+          activeCategory === 'All Vehicles' ||
+          v.category.toLowerCase() === activeCategory.toLowerCase();
+
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          v.brand.toLowerCase().includes(q) ||
+          v.model.toLowerCase().includes(q) ||
+          (v.variant && v.variant.toLowerCase().includes(q)) ||
+          v.category.toLowerCase().includes(q) ||
+          String(v.year).includes(q) ||
+          v.condition.toLowerCase().includes(q);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      // Update counter & reset button
+      resultsCount.textContent = `Showing ${filtered.length} of ${inventory.length} vehicle${inventory.length === 1 ? '' : 's'}`;
+      const isFiltered = (activeCategory !== 'all' && activeCategory !== 'All Vehicles') || searchQuery.trim().length > 0;
+      clearFiltersBtn.classList.toggle('hidden', !isFiltered);
+
+      if (filtered.length === 0) {
+        vehicleGrid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      vehicleGrid.innerHTML = filtered.map((v) => {
+        const availabilityBadgeColor =
+          v.availability === 'Available' ? 'bg-green-500' :
+          v.availability === 'Reserved'  ? 'bg-amber-500' : 'bg-neutral-500';
+
+        const imageSrc = v.images && v.images.length > 0 ? v.images[0] : null;
+
+        return `
+          <article class="flex flex-col justify-between rounded-xl border border-white/10 bg-gradient-to-b from-neutral-900/90 to-neutral-950 p-4 transition duration-200 hover:border-white/20 group">
+            <div>
+              <a href="vehicle.html?id=${v.id}" class="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-lg bg-neutral-900/60 p-2 block">
+                ${imageSrc
+                  ? `<img src="${imageSrc}" alt="${v.brand} ${v.model} ${v.year}" loading="lazy" class="max-h-full w-full object-contain transition duration-300 group-hover:scale-105" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'text-xs text-neutral-500\\'>Photo coming soon</span>';" />`
+                  : `<span class="text-xs text-neutral-500">Photo coming soon</span>`
+                }
+                <span class="absolute right-2 top-2 rounded bg-black/70 px-2 py-0.5 text-[10px] font-medium text-neutral-300 backdrop-blur-sm">
+                  ${v.year}
+                </span>
+              </a>
+
+              <div class="mt-4">
+                <span class="text-[11px] font-medium uppercase tracking-wider text-red-500">${v.category}</span>
+                <h3 class="mt-0.5 text-base font-semibold text-white group-hover:text-red-400 transition">
+                  <a href="vehicle.html?id=${v.id}">${v.brand} ${v.model}</a>
+                </h3>
+                <p class="text-xs text-neutral-400 line-clamp-1">${v.variant || v.model}</p>
+              </div>
+
+              <p class="mt-3 text-xl font-bold tracking-tight text-white">${money(v.price)}</p>
+
+              <div class="mt-3 flex items-center gap-3 text-[11px] text-neutral-400">
+                <span class="inline-flex items-center gap-1">${gaugeIcon} ${Number(v.mileage).toLocaleString('en-US')} mi</span>
+                <span class="inline-flex items-center gap-1">${infoIcon} ${v.condition}</span>
+              </div>
+
+              <p class="mt-2 inline-flex items-center gap-1.5 text-[11px] text-neutral-400">
+                <span class="h-1.5 w-1.5 rounded-full ${availabilityBadgeColor}"></span>
+                ${v.availability}
+              </p>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-2 border-t border-white/5 pt-3">
+              <a href="vehicle.html?id=${v.id}"
+                 class="inline-flex items-center justify-center rounded-md border border-white/20 px-3 py-2 text-xs font-medium text-white transition hover:border-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white text-center">
+                View Details
+              </a>
+              <a href="vehicle.html?id=${v.id}#reserve"
+                 class="inline-flex items-center justify-center rounded-md bg-red-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-white text-center ${v.availability === 'Available' ? '' : 'pointer-events-none opacity-50'}">
+                ${v.availability === 'Available' ? 'Purchase' : v.availability}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Category click handler
+    categoryTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-category]');
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      renderCategoryTabs();
+      renderInventory();
+    });
+
+    // Reset filters
+    function resetFilters() {
+      activeCategory = 'all';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      renderCategoryTabs();
+      renderInventory();
+    }
+    if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', resetFilters);
+    if (viewAllBtn) {
+      viewAllBtn.addEventListener('click', () => {
+        resetFilters();
+      });
+    }
+
+    // Live search integration
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderInventory();
+      });
+      const searchForm = searchInput.closest('form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const query = searchInput.value.trim();
+          if (query) {
+            window.location.href = `inventory.html?q=${encodeURIComponent(query)}`;
+          } else {
+            renderInventory();
+            document.getElementById('featured').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      }
+    }
+
+    // Initialize UI
+    renderCategoryTabs();
+    renderInventory();
+  </script>
+</body>
+</html>

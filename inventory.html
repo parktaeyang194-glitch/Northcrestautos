@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inventory | Tesla Motors Dealership</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="data/inventory.js"></script>
+</head>
+<body class="bg-neutral-950 text-white min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/90 backdrop-blur-md">
+    <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main">
+      <a href="home.html" class="flex items-center gap-4">
+        <svg class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 5.4 14.9 2c3.3 0 6.3.6 9.1 2.4l-1 2.1c-2.3-1-4.5-1.5-7-1.6L12 22 8.9 4.9c-2.5.1-4.7.6-7 1.6L1 4.4C3.7 2.6 6.7 2 10 2l2 3.4Z"/>
+        </svg>
+        <span class="flex flex-col items-center leading-none">
+          <span class="text-sm font-semibold tracking-[0.2em]">TESLA MOTORS</span>
+          <span class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">DEALERSHIP</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center gap-10 text-sm md:flex">
+        <li><a href="home.html" class="pb-1 text-neutral-300 transition hover:text-white">Home</a></li>
+        <li><a href="inventory.html" aria-current="page" class="border-b-2 border-red-600 pb-1 text-white font-medium">Inventory</a></li>
+        <li><a href="about.html" class="pb-1 text-neutral-300 transition hover:text-white">About Us</a></li>
+        <li><a href="contact.html" class="pb-1 text-neutral-300 transition hover:text-white">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-4">
+        <a href="contact.html#test-drive" class="hidden sm:inline-flex items-center rounded-full bg-red-600 px-5 py-2 text-xs font-semibold text-white transition hover:bg-red-500">
+          Book Test Drive
+        </a>
+        <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel"
+                class="rounded p-1 transition hover:text-neutral-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white md:hidden">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="menuPanel" class="hidden border-t border-white/10 bg-neutral-900/95 md:hidden">
+      <ul class="flex flex-col px-5 py-3 text-sm">
+        <li><a href="home.html" class="block py-2.5 text-neutral-300 hover:text-white">Home</a></li>
+        <li><a href="inventory.html" class="block py-2.5 text-red-500 font-semibold">Inventory</a></li>
+        <li><a href="about.html" class="block py-2.5 text-neutral-300 hover:text-white">About Us</a></li>
+        <li><a href="contact.html" class="block py-2.5 text-neutral-300 hover:text-white">Contact</a></li>
+        <li class="pt-2">
+          <a href="contact.html#test-drive" class="block rounded-lg bg-red-600 px-4 py-2 text-center text-xs font-semibold text-white">Book Test Drive</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER & BANNER -->
+  <section class="border-b border-white/10 bg-gradient-to-b from-neutral-900/50 to-neutral-950 py-10">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <span class="mb-2 block h-0.5 w-6 bg-red-600"></span>
+          <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Certified Tesla Inventory</h1>
+          <p class="mt-2 max-w-2xl text-sm text-neutral-400">
+            Explore our curated inventory of current production models, performance editions, high-performance classics, and certified pre-owned Teslas with full battery health certificates.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-2.5 text-center">
+            <span id="statAvailable" class="block text-xl font-bold text-white">--</span>
+            <span class="text-[10px] uppercase tracking-wider text-neutral-400">Available Now</span>
+          </div>
+          <div class="rounded-xl border border-white/10 bg-neutral-900/80 px-4 py-2.5 text-center">
+            <span class="block text-xl font-bold text-green-400">100%</span>
+            <span class="text-[10px] uppercase tracking-wider text-neutral-400">EV Certified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Search Bar -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center gap-3">
+        <div class="relative w-full">
+          <svg class="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-neutral-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="inventorySearch" type="search" placeholder="Search by model, trim, color, or year (e.g. Plaid, 2024, Long Range)..."
+                 class="w-full rounded-xl border border-white/15 bg-neutral-900/80 pl-11 pr-4 py-3 text-sm text-white placeholder-neutral-500 focus:border-red-600 focus:outline-none focus:ring-1 focus:ring-red-600" />
+        </div>
+        <button id="mobileFilterToggle" type="button" class="w-full sm:w-auto shrink-0 lg:hidden flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-neutral-900 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-800">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN INVENTORY SECTION -->
+  <main class="mx-auto max-w-7xl px-5 sm:px-8 py-8 flex-1 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside id="filterSidebar" class="hidden lg:block lg:col-span-1 space-y-6">
+        <div class="rounded-2xl border border-white/10 bg-neutral-900/60 p-5 space-y-6 backdrop-blur-sm">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Filter Vehicles</h2>
+            <button id="resetAllFilters" type="button" class="text-xs text-red-500 hover:text-red-400 hover:underline">Reset All</button>
+          </div>
+
+          <!-- Category Filter -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">Category</label>
+            <div id="categoryFilterGroup" class="space-y-1.5">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Model Filter -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">Model</label>
+            <div id="modelFilterGroup" class="space-y-1.5">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- Condition Filter -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">Condition</label>
+            <select id="conditionFilter" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none">
+              <option value="all">All Conditions</option>
+              <option value="Used">Used</option>
+              <option value="Certified Pre-Owned">Certified Pre-Owned</option>
+              <option value="New">New</option>
+              <option value="Collector Classic">Collector Classic</option>
+            </select>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">
+              <span>Max Price</span>
+              <span id="priceDisplay" class="text-red-500 font-bold">$250,000</span>
+            </div>
+            <input id="priceRange" type="range" min="20000" max="250000" step="5000" value="250000"
+                   class="w-full accent-red-600 cursor-pointer" />
+            <div class="flex justify-between text-[10px] text-neutral-500 mt-1">
+              <span>$20k</span>
+              <span>$100k</span>
+              <span>$250k</span>
+            </div>
+          </div>
+
+          <!-- Availability Filter -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-neutral-300 mb-2">Availability</label>
+            <div class="flex items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 text-xs text-neutral-300 cursor-pointer">
+                <input type="checkbox" id="availOnly" class="rounded border-white/20 bg-neutral-950 text-red-600 focus:ring-0" />
+                Available Only
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dealership Guarantee Box -->
+        <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-neutral-900 to-black p-5 text-neutral-300 text-xs space-y-3">
+          <div class="flex items-center gap-2 text-white font-semibold">
+            <svg class="h-4 w-4 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Dealership Guarantee
+          </div>
+          <p class="text-neutral-400 leading-relaxed">
+            Every Tesla undergoes independent battery capacity diagnostics, drive unit checks, and clean title verification before delivery.
+          </p>
+          <a href="about.html" class="inline-block text-red-500 font-medium hover:underline">Learn about our standard &rarr;</a>
+        </div>
+      </aside>
+
+      <!-- RESULTS COLUMN -->
+      <section class="lg:col-span-3">
+
+        <!-- Controls Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div class="flex items-center gap-2 text-xs text-neutral-400">
+            <span id="resultsCount" class="font-medium text-white">Showing 0 vehicles</span>
+            <span id="activeFilterBadge" class="hidden rounded-full bg-red-600/20 px-2.5 py-0.5 text-red-400 font-medium">Filtered</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <!-- Sort dropdown -->
+            <label class="flex items-center gap-2 text-xs text-neutral-400">
+              <span>Sort:</span>
+              <select id="sortSelect" class="rounded-lg border border-white/15 bg-neutral-900 px-3 py-1.5 text-xs text-white focus:border-red-600 focus:outline-none">
+                <option value="featured">Featured First</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="mileage-asc">Lowest Mileage</option>
+                <option value="year-desc">Newest Year</option>
+              </select>
+            </label>
+
+            <!-- Layout toggle -->
+            <div class="flex items-center rounded-lg border border-white/10 bg-neutral-900 p-0.5">
+              <button id="viewGridBtn" type="button" aria-label="Grid View" class="rounded p-1.5 text-white bg-neutral-800 transition">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </button>
+              <button id="viewListBtn" type="button" aria-label="List View" class="rounded p-1.5 text-neutral-400 hover:text-white transition">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Pills Bar -->
+        <div id="activePillsContainer" class="hidden mt-3 flex flex-wrap items-center gap-2"></div>
+
+        <!-- Vehicle Grid / List -->
+        <div id="vehicleContainer" class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="noResultsBox" class="hidden py-20 text-center space-y-4">
+          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-neutral-900 text-neutral-500">
+            <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </div>
+          <h3 class="text-base font-semibold text-white">No vehicles match your current criteria</h3>
+          <p class="text-xs text-neutral-400 max-w-sm mx-auto">Try widening your price range, clearing specific trims, or resetting filters to browse all inventory.</p>
+          <button id="emptyResetBtn" type="button" class="rounded-full bg-red-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-red-500">
+            Reset Filters
+          </button>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-neutral-950 mt-16">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <div class="flex items-center gap-3">
+          <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.4 14.9 2c3.3 0 6.3.6 9.1 2.4l-1 2.1c-2.3-1-4.5-1.5-7-1.6L12 22 8.9 4.9c-2.5.1-4.7.6-7 1.6L1 4.4C3.7 2.6 6.7 2 10 2l2 3.4Z"/></svg>
+          <span class="text-sm font-semibold tracking-[0.2em]">TESLA MOTORS</span>
+        </div>
+        <p class="mt-3 max-w-sm text-xs text-neutral-400">Official certified independent Tesla inventory, financing, and nationwide delivery.</p>
+      </div>
+      <nav aria-label="Footer" class="flex flex-wrap gap-6 text-xs text-neutral-400">
+        <a href="home.html" class="hover:text-white">Home</a>
+        <a href="inventory.html" class="hover:text-white">Inventory</a>
+        <a href="about.html" class="hover:text-white">About Us</a>
+        <a href="contact.html" class="hover:text-white">Contact & Showrooms</a>
+      </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="mx-auto max-w-7xl px-5 py-4 text-[11px] text-neutral-500 sm:px-8">&copy; 2026 Tesla Motors Dealership. All vehicle trademarks are property of their respective owners.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // State
+    const inventory = window.TESLA_INVENTORY || [];
+    const catalog = window.TESLA_CATALOG || { categories: [], models: [] };
+
+    let currentView = 'grid'; // 'grid' or 'list'
+    let filters = {
+      search: '',
+      category: 'all',
+      model: 'all',
+      condition: 'all',
+      maxPrice: 250000,
+      availableOnly: false,
+      sortBy: 'featured'
+    };
+
+    // DOM Elements
+    const searchInput = document.getElementById('inventorySearch');
+    const categoryFilterGroup = document.getElementById('categoryFilterGroup');
+    const modelFilterGroup = document.getElementById('modelFilterGroup');
+    const conditionFilter = document.getElementById('conditionFilter');
+    const priceRange = document.getElementById('priceRange');
+    const priceDisplay = document.getElementById('priceDisplay');
+    const availOnly = document.getElementById('availOnly');
+    const sortSelect = document.getElementById('sortSelect');
+    const vehicleContainer = document.getElementById('vehicleContainer');
+    const noResultsBox = document.getElementById('noResultsBox');
+    const resultsCount = document.getElementById('resultsCount');
+    const resetAllFilters = document.getElementById('resetAllFilters');
+    const emptyResetBtn = document.getElementById('emptyResetBtn');
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const viewListBtn = document.getElementById('viewListBtn');
+    const statAvailable = document.getElementById('statAvailable');
+    const activeFilterBadge = document.getElementById('activeFilterBadge');
+    const activePillsContainer = document.getElementById('activePillsContainer');
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+
+    // Mobile Navbar toggle
+    if (menuBtn && menuPanel) {
+      menuBtn.addEventListener('click', () => {
+        menuPanel.classList.toggle('hidden');
+      });
+    }
+
+    // Set available counter
+    const availableTotal = inventory.filter(v => v.availability === 'Available').length;
+    if (statAvailable) statAvailable.textContent = String(availableTotal);
+
+    // Parse URL query params (e.g. ?category=Sedans or ?q=Plaid)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('category')) filters.category = urlParams.get('category');
+    if (urlParams.get('model')) filters.model = urlParams.get('model');
+    if (urlParams.get('q')) {
+      filters.search = urlParams.get('q');
+      searchInput.value = filters.search;
+    }
+
+    // Populate Category Filters
+    const categories = ['all', 'Sedans', 'SUVs', 'Pickup trucks', 'Sports cars', 'Commercial vehicles', 'Autonomous Concepts'];
+    categoryFilterGroup.innerHTML = categories.map(cat => `
+      <label class="flex items-center justify-between text-xs text-neutral-300 hover:text-white cursor-pointer py-0.5">
+        <span class="inline-flex items-center gap-2">
+          <input type="radio" name="categoryFilter" value="${cat}" ${filters.category === cat ? 'checked' : ''} class="accent-red-600" />
+          ${cat === 'all' ? 'All Categories' : cat}
+        </span>
+        <span class="text-[10px] text-neutral-500 tabular-nums">
+          (${cat === 'all' ? inventory.length : inventory.filter(v => v.category === cat).length})
+        </span>
+      </label>
+    `).join('');
+
+    categoryFilterGroup.addEventListener('change', (e) => {
+      filters.category = e.target.value;
+      applyFilters();
+    });
+
+    // Populate Model Filters
+    const models = ['all', 'Model S', 'Model 3', 'Model X', 'Model Y', 'Cybertruck', 'Roadster', 'Semi', 'Cybercab'];
+    modelFilterGroup.innerHTML = models.map(m => `
+      <label class="flex items-center justify-between text-xs text-neutral-300 hover:text-white cursor-pointer py-0.5">
+        <span class="inline-flex items-center gap-2">
+          <input type="radio" name="modelFilter" value="${m}" ${filters.model === m ? 'checked' : ''} class="accent-red-600" />
+          ${m === 'all' ? 'All Models' : m}
+        </span>
+        <span class="text-[10px] text-neutral-500 tabular-nums">
+          (${m === 'all' ? inventory.length : inventory.filter(v => v.model === m).length})
+        </span>
+      </label>
+    `).join('');
+
+    modelFilterGroup.addEventListener('change', (e) => {
+      filters.model = e.target.value;
+      applyFilters();
+    });
+
+    // Inputs listener
+    searchInput.addEventListener('input', (e) => {
+      filters.search = e.target.value;
+      applyFilters();
+    });
+
+    conditionFilter.addEventListener('change', (e) => {
+      filters.condition = e.target.value;
+      applyFilters();
+    });
+
+    priceRange.addEventListener('input', (e) => {
+      filters.maxPrice = Number(e.target.value);
+      priceDisplay.textContent = '$' + filters.maxPrice.toLocaleString('en-US');
+      applyFilters();
+    });
+
+    availOnly.addEventListener('change', (e) => {
+      filters.availableOnly = e.target.checked;
+      applyFilters();
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      filters.sortBy = e.target.value;
+      applyFilters();
+    });
+
+    // Reset handlers
+    function resetFilters() {
+      filters = {
+        search: '',
+        category: 'all',
+        model: 'all',
+        condition: 'all',
+        maxPrice: 250000,
+        availableOnly: false,
+        sortBy: 'featured'
+      };
+      searchInput.value = '';
+      conditionFilter.value = 'all';
+      priceRange.value = 250000;
+      priceDisplay.textContent = '$250,000';
+      availOnly.checked = false;
+      sortSelect.value = 'featured';
+
+      const catRadio = categoryFilterGroup.querySelector('input[value="all"]');
+      if (catRadio) catRadio.checked = true;
+      const modelRadio = modelFilterGroup.querySelector('input[value="all"]');
+      if (modelRadio) modelRadio.checked = true;
+
+      applyFilters();
+    }
+    resetAllFilters.addEventListener('click', resetFilters);
+    emptyResetBtn.addEventListener('click', resetFilters);
+
+    // Layout toggles
+    viewGridBtn.addEventListener('click', () => {
+      currentView = 'grid';
+      viewGridBtn.classList.replace('text-neutral-400', 'text-white');
+      viewGridBtn.classList.add('bg-neutral-800');
+      viewListBtn.classList.replace('text-white', 'text-neutral-400');
+      viewListBtn.classList.remove('bg-neutral-800');
+      vehicleContainer.className = 'mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3';
+      renderVehicles(filteredData);
+    });
+
+    viewListBtn.addEventListener('click', () => {
+      currentView = 'list';
+      viewListBtn.classList.replace('text-neutral-400', 'text-white');
+      viewListBtn.classList.add('bg-neutral-800');
+      viewGridBtn.classList.replace('text-white', 'text-neutral-400');
+      viewGridBtn.classList.remove('bg-neutral-800');
+      vehicleContainer.className = 'mt-6 flex flex-col gap-4';
+      renderVehicles(filteredData);
+    });
+
+    // Mobile filter toggle
+    const mobileFilterToggle = document.getElementById('mobileFilterToggle');
+    const filterSidebar = document.getElementById('filterSidebar');
+    if (mobileFilterToggle) {
+      mobileFilterToggle.addEventListener('click', () => {
+        filterSidebar.classList.toggle('hidden');
+        if (!filterSidebar.classList.contains('hidden')) {
+          filterSidebar.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    let filteredData = [];
+
+    // Filter & Sort Logic
+    function applyFilters() {
+      filteredData = inventory.filter(v => {
+        // Category
+        if (filters.category !== 'all' && v.category.toLowerCase() !== filters.category.toLowerCase()) {
+          return false;
+        }
+        // Model
+        if (filters.model !== 'all' && v.model.toLowerCase() !== filters.model.toLowerCase()) {
+          return false;
+        }
+        // Condition
+        if (filters.condition !== 'all' && v.condition !== filters.condition) {
+          return false;
+        }
+        // Max price
+        if (v.price > filters.maxPrice) {
+          return false;
+        }
+        // Available Only
+        if (filters.availableOnly && v.availability !== 'Available') {
+          return false;
+        }
+        // Search query
+        const q = filters.search.trim().toLowerCase();
+        if (q) {
+          const match =
+            v.brand.toLowerCase().includes(q) ||
+            v.model.toLowerCase().includes(q) ||
+            (v.variant && v.variant.toLowerCase().includes(q)) ||
+            v.category.toLowerCase().includes(q) ||
+            v.condition.toLowerCase().includes(q) ||
+            (v.exteriorColor && v.exteriorColor.toLowerCase().includes(q)) ||
+            String(v.year).includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      if (filters.sortBy === 'price-asc') {
+        filteredData.sort((a, b) => a.price - b.price);
+      } else if (filters.sortBy === 'price-desc') {
+        filteredData.sort((a, b) => b.price - a.price);
+      } else if (filters.sortBy === 'mileage-asc') {
+        filteredData.sort((a, b) => a.mileage - b.mileage);
+      } else if (filters.sortBy === 'year-desc') {
+        filteredData.sort((a, b) => b.year - a.year);
+      }
+
+      // Update counters & badges
+      resultsCount.textContent = `Showing ${filteredData.length} of ${inventory.length} vehicle${inventory.length === 1 ? '' : 's'}`;
+      const isFiltered = filters.category !== 'all' || filters.model !== 'all' || filters.condition !== 'all' || filters.search || filters.availableOnly || filters.maxPrice < 250000;
+      activeFilterBadge.classList.toggle('hidden', !isFiltered);
+
+      if (filteredData.length === 0) {
+        vehicleContainer.innerHTML = '';
+        noResultsBox.classList.remove('hidden');
+      } else {
+        noResultsBox.classList.add('hidden');
+        renderVehicles(filteredData);
+      }
+    }
+
+    // Render Function
+    function renderVehicles(list) {
+      const gaugeIcon = `<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-3"/></svg>`;
+      const infoIcon  = `<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>`;
+      const money = (n) => '$' + Number(n).toLocaleString('en-US');
+
+      if (currentView === 'grid') {
+        vehicleContainer.innerHTML = list.map(v => {
+          const availColor = v.availability === 'Available' ? 'bg-green-500' : v.availability === 'Reserved' ? 'bg-amber-500' : 'bg-neutral-500';
+          const img = v.images && v.images[0] ? v.images[0] : '';
+          return `
+            <article class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-gradient-to-b from-neutral-900/90 to-neutral-950 p-4 transition-all duration-300 hover:border-white/25 hover:shadow-xl hover:shadow-black/60">
+              <div>
+                <a href="vehicle.html?id=${v.id}" class="block relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl bg-neutral-900/80 p-3">
+                  ${img
+                    ? `<img src="${img}" alt="${v.brand} ${v.model}" loading="lazy" class="max-h-full w-full object-contain transition duration-500 group-hover:scale-105" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'text-xs text-neutral-500\\'>Image Unavailable</span>';" />`
+                    : `<span class="text-xs text-neutral-500">Image Unavailable</span>`
+                  }
+                  <span class="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-0.5 text-[10px] font-semibold text-neutral-300 backdrop-blur-md">
+                    ${v.year}
+                  </span>
+                  <span class="absolute right-3 top-3 rounded-full bg-black/70 px-2.5 py-0.5 text-[10px] font-medium text-neutral-300 backdrop-blur-md">
+                    ${v.condition}
+                  </span>
+                </a>
+
+                <div class="mt-4">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-red-500">${v.category}</span>
+                  <h3 class="mt-0.5 text-base font-bold text-white group-hover:text-red-400 transition">
+                    <a href="vehicle.html?id=${v.id}">${v.brand} ${v.model}</a>
+                  </h3>
+                  <p class="text-xs text-neutral-400 line-clamp-1">${v.variant || v.model}</p>
+                </div>
+
+                <div class="mt-3 flex items-baseline justify-between">
+                  <p class="text-xl font-extrabold tracking-tight text-white">${money(v.price)}</p>
+                  ${v.originalPrice && v.originalPrice > v.price ? `<span class="text-xs text-neutral-500 line-through">${money(v.originalPrice)}</span>` : ''}
+                </div>
+
+                <div class="mt-3 flex items-center gap-3 text-[11px] text-neutral-400 border-t border-white/5 pt-3">
+                  <span class="inline-flex items-center gap-1">${gaugeIcon} ${Number(v.mileage).toLocaleString()} mi</span>
+                  <span class="inline-flex items-center gap-1">${infoIcon} ${v.specs ? v.specs.drivetrain.split(' ')[0] : 'EV'}</span>
+                </div>
+
+                <p class="mt-2.5 inline-flex items-center gap-1.5 text-[11px] text-neutral-400">
+                  <span class="h-1.5 w-1.5 rounded-full ${availColor}"></span>
+                  ${v.availability}
+                </p>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+                <a href="vehicle.html?id=${v.id}"
+                   class="inline-flex items-center justify-center rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold text-white transition hover:border-white hover:bg-white/10">
+                  View Details
+                </a>
+                <a href="vehicle.html?id=${v.id}#reserve"
+                   class="inline-flex items-center justify-center rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-red-500 ${v.availability !== 'Available' ? 'opacity-50 pointer-events-none' : ''}">
+                  Reserve Now
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        // List View
+        vehicleContainer.innerHTML = list.map(v => {
+          const availColor = v.availability === 'Available' ? 'bg-green-500' : v.availability === 'Reserved' ? 'bg-amber-500' : 'bg-neutral-500';
+          const img = v.images && v.images[0] ? v.images[0] : '';
+          return `
+            <article class="flex flex-col sm:flex-row items-center justify-between rounded-2xl border border-white/10 bg-neutral-900/60 p-4 gap-6 transition hover:border-white/25">
+              <a href="vehicle.html?id=${v.id}" class="flex h-36 w-full sm:w-56 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-neutral-950 p-2">
+                ${img ? `<img src="${img}" alt="${v.brand} ${v.model}" class="max-h-full object-contain" />` : `<span class="text-xs text-neutral-500">No Image</span>`}
+              </a>
+              <div class="flex-1 space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="rounded bg-neutral-800 px-2 py-0.5 text-[10px] font-semibold text-neutral-300">${v.year}</span>
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-red-500">${v.category}</span>
+                  <span class="text-xs text-neutral-400">&bull; ${v.condition}</span>
+                </div>
+                <h3 class="text-lg font-bold text-white hover:text-red-400">
+                  <a href="vehicle.html?id=${v.id}">${v.brand} ${v.model} &mdash; ${v.variant}</a>
+                </h3>
+                <p class="text-xs text-neutral-400">${v.specs ? `${v.specs.range} &bull; ${v.specs.drivetrain} &bull; ${v.specs.acceleration}` : ''}</p>
+                <div class="flex items-center gap-4 text-xs text-neutral-400 pt-1">
+                  <span>${gaugeIcon} ${Number(v.mileage).toLocaleString()} mi</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full ${availColor}"></span>${v.availability}</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-3 shrink-0 w-full sm:w-auto">
+                <div class="text-right">
+                  <p class="text-2xl font-extrabold text-white">${money(v.price)}</p>
+                  ${v.originalPrice && v.originalPrice > v.price ? `<p class="text-xs text-neutral-500 line-through">${money(v.originalPrice)}</p>` : ''}
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                  <a href="vehicle.html?id=${v.id}" class="rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10">Details</a>
+                  <a href="vehicle.html?id=${v.id}#reserve" class="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-500 ${v.availability !== 'Available' ? 'opacity-50 pointer-events-none' : ''}">Reserve</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    // Initial run
+    applyFilters();
+  </script>
+</body>
+</html>

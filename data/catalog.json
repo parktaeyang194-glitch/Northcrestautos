@@ -1,0 +1,177 @@
+{
+  "categories": [
+    {
+      "id": "sedans",
+      "name": "Sedans",
+      "models": ["Model S", "Model 3"]
+    },
+    {
+      "id": "suvs",
+      "name": "SUVs",
+      "models": ["Model X", "Model Y"]
+    },
+    {
+      "id": "pickup-trucks",
+      "name": "Pickup trucks",
+      "models": ["Cybertruck"]
+    },
+    {
+      "id": "sports-cars",
+      "name": "Sports cars",
+      "models": ["Roadster"]
+    },
+    {
+      "id": "commercial",
+      "name": "Commercial vehicles",
+      "models": ["Semi"]
+    },
+    {
+      "id": "autonomous-concepts",
+      "name": "Autonomous Concepts",
+      "models": ["Cybercab", "Robovan"]
+    }
+  ],
+  "models": [
+    {
+      "model": "Model S",
+      "category": "Sedans",
+      "type": "Luxury sedan",
+      "currentVariants": [
+        "Model S Long Range",
+        "Model S AWD",
+        "Model S Plaid",
+        "Model S Signature Edition"
+      ],
+      "historicalVariants": [
+        "40",
+        "60",
+        "70",
+        "75",
+        "85",
+        "90D",
+        "100D",
+        "P85D",
+        "P90D",
+        "P100D"
+      ],
+      "image": "https://images.openai.com/static-rsc-4/QcHHH8p02i2M7qmysCiXp7RL76bpc19DopoB2rDcS8AVCUrUGLNFs03fiyFbdLbSlLqU128KHe-S4QuQ9_w4Sy8Bler0O-t22De0Q7etgN0VxWzJMjPi3OxnqTsOwLQeRxExz3i9gCPS8HI56IM8cjfRXIlt824E7rIGs32fGMc?purpose=inline"
+    },
+    {
+      "model": "Model 3",
+      "category": "Sedans",
+      "type": "Electric sedan",
+      "currentVariants": [
+        "Model 3 Standard",
+        "Model 3 Rear-Wheel Drive",
+        "Model 3 Long Range RWD",
+        "Model 3 Long Range AWD",
+        "Model 3 Performance"
+      ],
+      "historicalVariants": [
+        "Standard Range",
+        "Mid Range",
+        "Standard Range Plus",
+        "Long Range",
+        "Performance"
+      ],
+      "image": "https://images.openai.com/static-rsc-4/affvS8Z6TBLk6bAxxCbZIcCfI0o_YyTYUQtRaMR1lxLa_Cw2J1OZBDMWYqTgu5S2X6j5ZlSewhyo4kHK4SrmCK_nBWK4fzU4Qx1S343Vl-LKN-XRqTQ_aCH-847L965Vqywe7fyW20g5SSP9C5gaL6PnEWU7dpCGkQmLGFsho-s?purpose=inline"
+    },
+    {
+      "model": "Model X",
+      "category": "SUVs",
+      "type": "Luxury SUV",
+      "currentVariants": [
+        "Model X AWD",
+        "Model X Long Range",
+        "Model X Plaid",
+        "Model X Signature Edition"
+      ],
+      "historicalVariants": [
+        "60D",
+        "75D",
+        "90D",
+        "100D",
+        "P90D",
+        "P100D"
+      ],
+      "image": "https://images.openai.com/static-rsc-4/RZlOrOj0we8oB1LCojLMKvTAvT8yYiK0zwula26XC2kTRntLVAe3q9qI7h6Lcbw6ytXkW00vHPNmGgFeBcM99up4ZurY9DGjR_VZlQvkyuVm-mg_rXdYQLAHKz20u6bfDAT0KaNjweIYq7CHUoqwZIAn_qYb2kCp2vXMY3Tyn2A?purpose=inline"
+    },
+    {
+      "model": "Model Y",
+      "category": "SUVs",
+      "type": "Electric SUV",
+      "currentVariants": [
+        "Model Y Standard",
+        "Model Y Rear-Wheel Drive",
+        "Model Y Long Range",
+        "Model Y Premium",
+        "Model Y Performance",
+        "Model Y L (long-wheelbase version)"
+      ],
+      "historicalVariants": [
+        "Standard Range",
+        "Long Range",
+        "Performance"
+      ],
+      "image": "https://images.openai.com/static-rsc-4/R50SaPYBhizJvVoh7WrghO5B6MtYnjw3B3kpYeJy5Wi0Kn6Sj-jh2mfdmjgOqOabWmoI_QwBQwL-l3Di-gU6IBIG6PzWGyPrAheDpkXwU6hKC39Y2xr5t6aoTy1ssvJwXq7ZouhdCzZjgWSrsTojq8151NQEfzMFyZ4Dg3718LY?purpose=inline"
+    },
+    {
+      "model": "Cybertruck",
+      "category": "Pickup trucks",
+      "type": "Electric pickup truck",
+      "currentVariants": [
+        "Cybertruck AWD",
+        "Cybertruck Cyberbeast",
+        "Cybertruck Foundation Series"
+      ],
+      "historicalVariants": [
+        "Cybertruck Rear-Wheel Drive (historical)"
+      ],
+      "image": "https://images.openai.com/static-rsc-4/Gs7kBXKXkk6XY-9BfuldIFV2NfyYKSWGtsQFspOtZChtEqHY17aVVDthWERY3cWlFSqARhREv0wNQFfDiw32xcrELI8_G9syjTHE4O7S4evvYPGJqO4V2rViW4218SrVPawq2QqD_8rhWN7IaxxZ-6DQmWwa_biNNYXvVZmhLGs?purpose=inline"
+    },
+    {
+      "model": "Roadster",
+      "category": "Sports cars",
+      "type": "Sports car",
+      "currentVariants": [
+        "Second-generation Roadster (announced)"
+      ],
+      "historicalVariants": [
+        "Base",
+        "First-generation Roadster",
+        "Roadster Sport"
+      ],
+      "image": "https://images.openai.com/static-rsc-4/cMKHOW07NsPfEduZ0t_-SuN_hL6qffwkM9R8LqGbcj4T2yS-ool3sTKCjMNK6ZB20HMXjpBkiaAqwlTS2BrRWoyGrdXz12dcVMnxhpAb4WjGs_xOCfZLJLXjKuj6BwrJ0_zrNPjU77olTMgOEuI7Uk-4khaMABqFlsowUPS3c-w?purpose=inline"
+    },
+    {
+      "model": "Semi",
+      "category": "Commercial vehicles",
+      "type": "Electric commercial truck",
+      "currentVariants": [
+        "Standard Commercial Semi"
+      ],
+      "historicalVariants": [],
+      "image": "https://images.openai.com/static-rsc-4/mbU8ZmLLw5bXkH-ba_JtgSn3x9aSCLwrE2NNTAHYEe_b6PRzwNtFOujcD4cqYtQLhjI8Dvgr1d2b2bYj3XHKKeXDPgu2gbSJ_-vOkxqJ5hsHMbGVzFsiwhcJ7vid9iiS7KslaihDjIbZbj4Xryi-XcrTu75uX-4ui_KoEV96ld4?purpose=inline"
+    },
+    {
+      "model": "Cybercab",
+      "category": "Autonomous Concepts",
+      "type": "Autonomous robotaxi",
+      "currentVariants": [
+        "Cybercab"
+      ],
+      "historicalVariants": [],
+      "image": "https://images.openai.com/static-rsc-4/AtSg22_8Rt6xBDM6KcJiQYI07wOmQT7BVXj-6zQumrcZ_DGr8tQ0_eWBH5KRNVmbzmufVjaA7Ou5wTRUZKgaf64Qjr_kcT9U5RlOrqKP0nvESRi8OVGUGs4r38Enh2eugiwgDAUEdviuPn5nd3QC43gCJ-8jWkjBW-dDaQt2mjU?purpose=inline"
+    },
+    {
+      "model": "Robovan",
+      "category": "Autonomous Concepts",
+      "type": "Autonomous passenger/cargo concept",
+      "currentVariants": [
+        "Robovan"
+      ],
+      "historicalVariants": [],
+      "image": "https://images.openai.com/static-rsc-4/JSVlW5XKjRaK1LicQ4w3ftF-yYwPadzeufVUs3OFzUJaDd-U8YMpyWdt3D6AYNgLs7qBx0yNzjThXkxifPwemRJzeyZQMyjgmzHytpHt4srFrzckuSTTARi7G9U6yb_SM6hGhAYjmnGWHEFW9ZAGLsqWbLJo-So8gGfwW5Y1JAE?purpose=inline"
+    }
+  ]
+}
