@@ -92,3 +92,43 @@ window.sendDealershipInquiry = async function (params) {
 
   return { mode: "mailto", mailtoUrl };
 };
+
+/**
+ * Builds a prefilled mailto: URL containing the vehicle's purchase invoice details.
+ *
+ * @param {Object} vehicle - Vehicle record from TESLA_INVENTORY.
+ * @returns {string} mailto: URL addressed to the dealership contact email.
+ */
+window.buildVehicleInvoiceMailto = function (vehicle) {
+  const cfg = window.NORTHCREST_CONFIG || {};
+  const contactEmail = cfg.contactEmail || "northcrestautomotive4@gmail.com";
+  if (!vehicle) return `mailto:${contactEmail}`;
+
+  const title = `${vehicle.year} ${vehicle.brand} ${vehicle.model}${vehicle.variant ? " - " + vehicle.variant : ""}`;
+  const priceStr = `$${Number(vehicle.price || 0).toLocaleString("en-US")}`;
+  const mileageStr = `${Number(vehicle.mileage || 0).toLocaleString("en-US")} mi`;
+  const subject = `[${cfg.brandName || "Northcrest Automotive"}] Purchase Invoice Request - ${title} (${vehicle.id})`;
+
+  const lines = [
+    `${(cfg.brandName || "Northcrest Automotive").toUpperCase()} - VEHICLE PURCHASE INVOICE REQUEST`,
+    "============================================================",
+    `Stock ID: ${vehicle.id || "N/A"}`,
+    `Vehicle: ${title}`,
+    `VIN: ${vehicle.vin || "N/A"}`,
+    `Condition: ${vehicle.condition || "N/A"}`,
+    `Mileage: ${mileageStr}`,
+    `Exterior Color: ${vehicle.exteriorColor || "N/A"}`,
+    `Interior: ${vehicle.interiorColor || "N/A"}`,
+    `Autopilot / FSD: ${vehicle.autopilot || "N/A"}`,
+    `Listed Purchase Price: ${priceStr}`,
+    `Availability: ${vehicle.availability || "Available"}`,
+    "------------------------------------------------------------",
+    "Buyer Details (please complete before sending):",
+    "Full Legal Name: ",
+    "Phone Number: ",
+    "Delivery / Pickup Preference: ",
+    "Additional Notes: "
+  ];
+
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+};
