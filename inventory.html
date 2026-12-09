@@ -643,10 +643,11 @@
                    class="inline-flex items-center justify-center rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold text-white transition hover:border-white hover:bg-white/10">
                   ${tFn('common.viewDetails')}
                 </a>
-                <a href="vehicle.html?id=${v.id}#reserve"
-                   class="inline-flex items-center justify-center rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-red-500 ${v.availability !== 'Available' ? 'opacity-50 pointer-events-none' : ''}">
-                  ${tFn('common.reserveNow')}
-                </a>
+                <button type="button"
+                        ${v.availability === 'Available' ? `onclick="window.openVehicleOrderModal('${v.id}')"` : 'disabled'}
+                        class="inline-flex items-center justify-center rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-red-500 ${v.availability !== 'Available' ? 'opacity-50 pointer-events-none' : ''}">
+                  ${v.availability === 'Available' ? tFn('common.purchase') : availLabel}
+                </button>
               </div>
             </article>
           `;
@@ -685,7 +686,9 @@
                 </div>
                 <div class="flex items-center gap-2 w-full sm:w-auto">
                   <a href="vehicle.html?id=${v.id}" class="rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10">${tFn('common.details')}</a>
-                  <a href="vehicle.html?id=${v.id}#reserve" class="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-500 ${v.availability !== 'Available' ? 'opacity-50 pointer-events-none' : ''}">${tFn('common.reserve')}</a>
+                  <button type="button"
+                          ${v.availability === 'Available' ? `onclick="window.openVehicleOrderModal('${v.id}')"` : 'disabled'}
+                          class="rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-500 ${v.availability !== 'Available' ? 'opacity-50 pointer-events-none' : ''}">${v.availability === 'Available' ? tFn('common.purchase') : availLabel}</button>
                 </div>
               </div>
             </article>

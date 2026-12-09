@@ -265,14 +265,14 @@
           </div>
 
           <div class="space-y-3">
-            <button id="openReserveModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-sm font-bold text-white transition hover:bg-red-500 shadow-lg shadow-red-600/30 disabled:cursor-not-allowed disabled:opacity-50">
+            <button id="purchaseOrderBtn" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-sm font-bold text-white transition hover:bg-red-500 shadow-lg shadow-red-600/30 disabled:cursor-not-allowed disabled:opacity-50">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              <span id="openReserveLabel" data-i18n="veh.requestHold">Request 48-Hour Hold</span>
+              <span id="purchaseOrderLabel" data-i18n="common.purchase">Purchase</span>
             </button>
 
-            <button id="openTestDriveModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-neutral-950 py-3 text-xs font-bold text-white transition hover:bg-white/10">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
-              <span data-i18n="veh.scheduleTestDrive">Schedule Test Drive</span>
+            <button id="openReserveModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-neutral-950 py-3 text-xs font-bold text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="openReserveLabel" data-i18n="veh.requestHold">Request 48-Hour Hold</span>
             </button>
 
             <button id="openTradeInModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/10 py-2.5 text-xs text-neutral-300 hover:text-white hover:border-white/20 transition">
@@ -321,50 +321,6 @@
     </section>
 
   </main>
-
-  <!-- TEST DRIVE MODAL -->
-  <div id="testDriveModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-2xl border border-white/15 bg-neutral-900 p-6 shadow-2xl relative">
-      <button id="closeTestDriveModal" type="button" aria-label="Close modal" class="absolute top-4 right-4 text-neutral-400 hover:text-white">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 data-i18n="veh.tdModalTitle" class="text-lg font-bold text-white">Schedule a Test Drive</h3>
-      <p id="tdVehicleName" data-i18n="veh.tdModalSub" class="text-xs text-neutral-400 mt-1">Experience this vehicle at your nearest showroom.</p>
-
-      <form id="testDriveForm" class="mt-5 space-y-4" onsubmit="event.preventDefault(); submitTestDrive();">
-        <div>
-          <label for="tdName" data-i18n="veh.fullName" class="block text-xs text-neutral-300 mb-1">Full Name *</label>
-          <input id="tdName" type="text" required placeholder="Alex Morgan" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
-        </div>
-        <div>
-          <label for="tdEmail" data-i18n="veh.emailAddr" class="block text-xs text-neutral-300 mb-1">Email Address *</label>
-          <input id="tdEmail" type="email" required placeholder="name@example.com" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="tdDate" data-i18n="veh.prefDate" class="block text-xs text-neutral-300 mb-1">Preferred Date *</label>
-            <input id="tdDate" type="date" required class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
-          </div>
-          <div>
-            <label for="tdTime" data-i18n="veh.prefTime" class="block text-xs text-neutral-300 mb-1">Preferred Time</label>
-            <select id="tdTime" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none">
-              <option>10:00 AM</option>
-              <option>01:00 PM</option>
-              <option>03:30 PM</option>
-              <option>05:00 PM</option>
-            </select>
-          </div>
-        </div>
-        <button id="tdSubmitBtn" type="submit" data-i18n="veh.tdConfirm" class="w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white hover:bg-red-500 transition disabled:opacity-60">
-          Confirm Test Drive Booking
-        </button>
-      </form>
-      <div id="tdSuccess" class="hidden mt-4 rounded-lg bg-green-500/20 p-3 text-xs text-green-300 text-center space-y-1">
-        <p id="tdSuccessText">Test Drive requested! An EV advisor will confirm your appointment shortly.</p>
-        <a id="tdMailtoLink" href="#" class="hidden inline-block font-semibold text-white underline">Open in email app</a>
-      </div>
-    </div>
-  </div>
 
   <!-- RESERVATION HOLD MODAL -->
   <div id="reserveModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
@@ -553,13 +509,22 @@
 
     calculatePayment();
 
-    // Availability state for Reserve button & Financing / Trade-In links
+    // Availability state for Purchase & Reserve buttons + Financing / Trade-In links
+    const purchaseOrderBtn = document.getElementById('purchaseOrderBtn');
+    const purchaseOrderLabel = document.getElementById('purchaseOrderLabel');
     const openReserveModalBtn = document.getElementById('openReserveModal');
     const openReserveLabel = document.getElementById('openReserveLabel');
     if (currentCar && currentCar.availability !== 'Available') {
+      purchaseOrderBtn.disabled = true;
+      purchaseOrderLabel.removeAttribute('data-i18n');
+      purchaseOrderLabel.textContent = `Currently ${currentCar.availability}`;
       openReserveModalBtn.disabled = true;
       openReserveLabel.removeAttribute('data-i18n');
       openReserveLabel.textContent = `Currently ${currentCar.availability}`;
+    } else if (currentCar) {
+      purchaseOrderBtn.addEventListener('click', () => {
+        if (window.openVehicleOrderModal) window.openVehicleOrderModal(currentCar);
+      });
     }
 
     const vehicleLabel = currentCar
@@ -574,10 +539,7 @@
     });
 
     // Modals
-    const testDriveModal = document.getElementById('testDriveModal');
     const reserveModal = document.getElementById('reserveModal');
-    document.getElementById('openTestDriveModal').addEventListener('click', () => testDriveModal.classList.remove('hidden'));
-    document.getElementById('closeTestDriveModal').addEventListener('click', () => testDriveModal.classList.add('hidden'));
     openReserveModalBtn.addEventListener('click', () => reserveModal.classList.remove('hidden'));
     document.getElementById('closeReserveModal').addEventListener('click', () => reserveModal.classList.add('hidden'));
 
@@ -617,26 +579,6 @@
         btn.textContent = defaultText;
       }
     }
-
-    window.submitTestDrive = function () {
-      handleModalInquiry({
-        btnId: 'tdSubmitBtn',
-        defaultText: 'Confirm Test Drive Booking',
-        successBoxId: 'tdSuccess',
-        successTextId: 'tdSuccessText',
-        mailtoLinkId: 'tdMailtoLink',
-        formId: 'testDriveForm',
-        successMsg: 'Test Drive requested! An EV advisor will confirm your appointment shortly.',
-        payload: {
-          form_type: 'Test Drive Request',
-          from_name: document.getElementById('tdName').value.trim(),
-          from_email: document.getElementById('tdEmail').value.trim(),
-          model: vehicleLabel,
-          preferred_date: document.getElementById('tdDate').value,
-          preferred_time: document.getElementById('tdTime').value
-        }
-      });
-    };
 
     window.submitReserve = function () {
       handleModalInquiry({

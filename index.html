@@ -413,10 +413,11 @@
                  class="inline-flex items-center justify-center rounded-md border border-white/20 px-3 py-2 text-xs font-medium text-white transition hover:border-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white text-center">
                 ${tFn('common.viewDetails')}
               </a>
-              <a href="vehicle.html?id=${v.id}#reserve"
-                 class="inline-flex items-center justify-center rounded-md bg-red-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-white text-center ${v.availability === 'Available' ? '' : 'pointer-events-none opacity-50'}">
+              <button type="button"
+                      ${v.availability === 'Available' ? `onclick="window.openVehicleOrderModal('${v.id}')"` : 'disabled'}
+                      class="inline-flex items-center justify-center rounded-md bg-red-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-white text-center ${v.availability === 'Available' ? '' : 'pointer-events-none opacity-50'}">
                 ${v.availability === 'Available' ? tFn('common.purchase') : availLabel}
-              </a>
+              </button>
             </div>
           </article>
         `;
