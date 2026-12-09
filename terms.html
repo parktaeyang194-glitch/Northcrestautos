@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service | Northcrest Automotive</title>
+  <meta name="description" content="Terms of Service for Northcrest Automotive — vehicle pricing, availability, hold requests, and financing estimates." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="data/site-config.js"></script>
+  <script src="data/i18n.js"></script>
+</head>
+<body class="bg-neutral-950 text-white min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/90 backdrop-blur-md">
+    <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main">
+      <a href="index.html" class="flex items-center gap-4">
+        <svg class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2 20 5.5v6.2c0 4.9-3.4 8.5-8 10.3-4.6-1.8-8-5.4-8-10.3V5.5L12 2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+          <path d="M7.5 15.2 12 7.5l4.5 7.7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 7.5v8.2" stroke="#dc2626" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span class="flex flex-col items-center leading-none">
+          <span class="text-sm font-semibold tracking-[0.2em]">NORTHCREST</span>
+          <span class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">AUTOMOTIVE</span>
+        </span>
+      </a>
+
+      <ul class="hidden items-center gap-10 text-sm md:flex">
+        <li><a href="index.html" data-i18n="nav.home" class="pb-1 text-neutral-300 transition hover:text-white">Home</a></li>
+        <li><a href="inventory.html" data-i18n="nav.inventory" class="pb-1 text-neutral-300 transition hover:text-white">Inventory</a></li>
+        <li><a href="about.html" data-i18n="nav.about" class="pb-1 text-neutral-300 transition hover:text-white">About Us</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact" class="pb-1 text-neutral-300 transition hover:text-white">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div data-lang-switcher class="hidden sm:block"></div>
+        <a href="inventory.html" data-i18n="nav.browse" class="rounded-full bg-red-600 px-5 py-2 text-xs font-semibold text-white hover:bg-red-500 transition">
+          Browse Inventory
+        </a>
+        <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel" class="md:hidden rounded p-1 text-neutral-300 hover:text-white">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="menuPanel" class="hidden border-t border-white/10 bg-neutral-900/95 md:hidden">
+      <ul class="flex flex-col px-5 py-3 text-sm">
+        <li><a href="index.html" data-i18n="nav.home" class="block py-2.5 text-neutral-300 hover:text-white">Home</a></li>
+        <li><a href="inventory.html" data-i18n="nav.inventory" class="block py-2.5 text-neutral-300 hover:text-white">Inventory</a></li>
+        <li><a href="about.html" data-i18n="nav.about" class="block py-2.5 text-neutral-300 hover:text-white">About Us</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact" class="block py-2.5 text-neutral-300 hover:text-white">Contact</a></li>
+        <li class="py-2.5"><div data-lang-switcher></div></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-5 sm:px-8 py-16 flex-1 w-full space-y-8">
+    <div class="border-b border-white/10 pb-6">
+      <span class="mb-3 block h-0.5 w-6 bg-red-600"></span>
+      <h1 data-i18n="terms.title" class="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">Terms of Service</h1>
+      <p class="mt-2 text-xs text-neutral-400">Effective Date: January 1, 2026</p>
+    </div>
+
+    <section class="space-y-3 text-sm leading-relaxed text-neutral-300">
+      <h2 class="text-lg font-bold text-white">1. Inventory &amp; Pricing</h2>
+      <p>
+        All listed vehicles are subject to prior sale. Prices exclude applicable taxes, title, registration, documentation fees, and enclosed nationwide delivery fees unless explicitly stated in a written purchase agreement.
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-neutral-300">
+      <h2 class="text-lg font-bold text-white">2. Vehicle Hold Requests</h2>
+      <p>
+        Submitting an online 48-hour hold request initiates a priority inquiry with a Northcrest Automotive advisor and does not constitute a binding purchase contract or charge your payment method online. Final reservation confirmation occurs only upon written confirmation from our team.
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-neutral-300">
+      <h2 class="text-lg font-bold text-white">3. Financing Estimates</h2>
+      <p>
+        Monthly payment estimates shown on vehicle detail pages are for illustrative purposes only and depend on credit approval, down payment, loan term, and lender terms.
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-neutral-300">
+      <h2 class="text-lg font-bold text-white">4. Trademarks</h2>
+      <p>
+        Northcrest Automotive is an independent electric vehicle dealership. All vehicle manufacturer names, model names, and trademarks belong to their respective owners and are used strictly for identification purposes.
+      </p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-neutral-950">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-sm font-semibold tracking-[0.2em]">NORTHCREST</p>
+        <p class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">AUTOMOTIVE</p>
+      </div>
+      <nav aria-label="Footer" class="flex flex-wrap gap-6 text-xs text-neutral-400">
+        <a href="index.html" data-i18n="nav.home" class="hover:text-white">Home</a>
+        <a href="inventory.html" data-i18n="nav.inventory" class="hover:text-white">Inventory</a>
+        <a href="about.html" data-i18n="nav.about" class="hover:text-white">About Us</a>
+        <a href="contact.html" data-i18n="nav.contact" class="hover:text-white">Contact</a>
+        <a href="privacy.html" data-i18n="footer.privacy" class="hover:text-white">Privacy</a>
+        <a href="terms.html" data-i18n="footer.terms" class="hover:text-white text-white">Terms</a>
+      </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <p data-i18n="footer.copyrightSimple" class="mx-auto max-w-7xl px-5 py-4 text-xs text-neutral-500 sm:px-8">&copy; 2026 Northcrest Automotive. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    if (menuBtn && menuPanel) {
+      menuBtn.addEventListener('click', () => {
+        const open = menuPanel.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', open);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -3,47 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vehicle Details | Tesla Motors Dealership</title>
+  <title>Vehicle Details | Northcrest Automotive</title>
+  <meta name="description" content="Inspect full EV specifications, battery health, financing estimates, and reserve your vehicle at Northcrest Automotive." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="data/inventory.js"></script>
+  <script src="data/site-config.js"></script>
+  <script src="data/i18n.js"></script>
 </head>
 <body class="bg-neutral-950 text-white min-h-screen flex flex-col">
 
   <!-- NAVBAR -->
   <header class="sticky top-0 z-50 border-b border-white/10 bg-neutral-950/90 backdrop-blur-md">
     <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Main">
-      <a href="home.html" class="flex items-center gap-4">
-        <svg class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 5.4 14.9 2c3.3 0 6.3.6 9.1 2.4l-1 2.1c-2.3-1-4.5-1.5-7-1.6L12 22 8.9 4.9c-2.5.1-4.7.6-7 1.6L1 4.4C3.7 2.6 6.7 2 10 2l2 3.4Z"/>
+      <a href="index.html" class="flex items-center gap-4">
+        <svg class="h-8 w-8 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2 20 5.5v6.2c0 4.9-3.4 8.5-8 10.3-4.6-1.8-8-5.4-8-10.3V5.5L12 2Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+          <path d="M7.5 15.2 12 7.5l4.5 7.7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 7.5v8.2" stroke="#dc2626" stroke-width="1.75" stroke-linecap="round"/>
         </svg>
         <span class="flex flex-col items-center leading-none">
-          <span class="text-sm font-semibold tracking-[0.2em]">TESLA MOTORS</span>
-          <span class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">DEALERSHIP</span>
+          <span class="text-sm font-semibold tracking-[0.2em]">NORTHCREST</span>
+          <span class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">AUTOMOTIVE</span>
         </span>
       </a>
 
       <ul class="hidden items-center gap-10 text-sm md:flex">
-        <li><a href="home.html" class="pb-1 text-neutral-300 transition hover:text-white">Home</a></li>
-        <li><a href="inventory.html" class="pb-1 text-neutral-300 transition hover:text-white">Inventory</a></li>
-        <li><a href="about.html" class="pb-1 text-neutral-300 transition hover:text-white">About Us</a></li>
-        <li><a href="contact.html" class="pb-1 text-neutral-300 transition hover:text-white">Contact</a></li>
+        <li><a href="index.html" data-i18n="nav.home" class="pb-1 text-neutral-300 transition hover:text-white">Home</a></li>
+        <li><a href="inventory.html" data-i18n="nav.inventory" class="pb-1 text-neutral-300 transition hover:text-white">Inventory</a></li>
+        <li><a href="about.html" data-i18n="nav.about" class="pb-1 text-neutral-300 transition hover:text-white">About Us</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact" class="pb-1 text-neutral-300 transition hover:text-white">Contact</a></li>
       </ul>
 
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div data-lang-switcher class="hidden sm:block"></div>
         <a href="inventory.html" class="text-xs text-neutral-300 hover:text-white flex items-center gap-1">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-          Back to Inventory
+          <span data-i18n="nav.backToInventory" class="hidden sm:inline">Back to Inventory</span>
         </a>
+        <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel" class="md:hidden rounded p-1 text-neutral-300 hover:text-white">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </nav>
+    <div id="menuPanel" class="hidden border-t border-white/10 bg-neutral-900/95 md:hidden">
+      <ul class="flex flex-col px-5 py-3 text-sm">
+        <li><a href="index.html" data-i18n="nav.home" class="block py-2.5 text-neutral-300 hover:text-white">Home</a></li>
+        <li><a href="inventory.html" data-i18n="nav.inventory" class="block py-2.5 text-neutral-300 hover:text-white">Inventory</a></li>
+        <li><a href="about.html" data-i18n="nav.about" class="block py-2.5 text-neutral-300 hover:text-white">About Us</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact" class="block py-2.5 text-neutral-300 hover:text-white">Contact</a></li>
+        <li class="py-2.5"><div data-lang-switcher></div></li>
+      </ul>
+    </div>
   </header>
 
   <!-- BREADCRUMBS -->
   <div class="border-b border-white/5 bg-neutral-900/30">
     <div class="mx-auto flex max-w-7xl items-center gap-2 px-5 py-3 text-xs text-neutral-400 sm:px-8">
-      <a href="home.html" class="hover:text-white">Home</a>
+      <a href="index.html" data-i18n="nav.home" class="hover:text-white">Home</a>
       <span>/</span>
-      <a href="inventory.html" class="hover:text-white">Inventory</a>
+      <a href="inventory.html" data-i18n="nav.inventory" class="hover:text-white">Inventory</a>
       <span>/</span>
       <span id="breadcrumbModel" class="text-white font-medium">Vehicle Details</span>
     </div>
@@ -74,7 +94,7 @@
 
       <!-- Pricing Block -->
       <div class="lg:text-right">
-        <span class="text-xs uppercase tracking-wider text-neutral-400">Total Purchase Price</span>
+        <span data-i18n="veh.totalPrice" class="text-xs uppercase tracking-wider text-neutral-400">Total Purchase Price</span>
         <div class="flex items-baseline lg:justify-end gap-3">
           <p id="vPrice" class="text-4xl font-black text-white">$0</p>
           <span id="vOriginalPrice" class="text-sm text-neutral-500 line-through"></span>
@@ -96,7 +116,7 @@
           <div class="relative flex h-80 sm:h-96 w-full items-center justify-center overflow-hidden">
             <img id="vMainImage" src="" alt="Tesla Vehicle"
                  class="max-h-full max-w-full object-contain transition duration-500 hover:scale-105"
-                 onerror="this.src='https://images.openai.com/static-rsc-4/affvS8Z6TBLk6bAxxCbZIcCfI0o_YyTYUQtRaMR1lxLa_Cw2J1OZBDMWYqTgu5S2X6j5ZlSewhyo4kHK4SrmCK_nBWK4fzU4Qx1S343Vl-LKN-XRqTQ_aCH-847L965Vqywe7fyW20g5SSP9C5gaL6PnEWU7dpCGkQmLGFsho-s?purpose=inline';" />
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\'text-sm text-neutral-500\'>Photo coming soon</span>';" />
           </div>
           <div class="mt-4 flex items-center justify-center gap-2">
             <span class="h-2 w-2 rounded-full bg-red-600"></span>
@@ -107,61 +127,67 @@
         <!-- KEY STATS STRIP -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div class="rounded-xl border border-white/10 bg-neutral-900/60 p-4 text-center">
-            <span class="block text-xs uppercase tracking-wider text-neutral-400">EPA Range</span>
+            <span data-i18n="veh.epaRange" class="block text-xs uppercase tracking-wider text-neutral-400">EPA Range</span>
             <span id="specRange" class="mt-1 block text-xl font-bold text-white">--</span>
           </div>
           <div class="rounded-xl border border-white/10 bg-neutral-900/60 p-4 text-center">
-            <span class="block text-xs uppercase tracking-wider text-neutral-400">0-60 MPH</span>
+            <span data-i18n="veh.accel" class="block text-xs uppercase tracking-wider text-neutral-400">0-60 MPH</span>
             <span id="specAccel" class="mt-1 block text-xl font-bold text-white">--</span>
           </div>
           <div class="rounded-xl border border-white/10 bg-neutral-900/60 p-4 text-center">
-            <span class="block text-xs uppercase tracking-wider text-neutral-400">Top Speed</span>
+            <span data-i18n="veh.topSpeed" class="block text-xs uppercase tracking-wider text-neutral-400">Top Speed</span>
             <span id="specTopSpeed" class="mt-1 block text-xl font-bold text-white">--</span>
           </div>
           <div class="rounded-xl border border-white/10 bg-neutral-900/60 p-4 text-center">
-            <span class="block text-xs uppercase tracking-wider text-neutral-400">Battery Health</span>
+            <span data-i18n="veh.batteryHealth" class="block text-xs uppercase tracking-wider text-neutral-400">Battery Health</span>
             <span id="specBatteryHealth" class="mt-1 block text-xl font-bold text-green-400">--</span>
           </div>
+        </div>
+
+        <!-- VEHICLE OVERVIEW / DESCRIPTION -->
+        <div class="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 space-y-2">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-neutral-300">Vehicle Overview</h2>
+          <p id="vDescription" class="text-sm leading-relaxed text-neutral-300">--</p>
         </div>
 
         <!-- DETAILED SPECIFICATIONS ACCORDION / TABS -->
         <div class="rounded-2xl border border-white/10 bg-neutral-900/40 p-6 space-y-6">
           <h2 class="text-lg font-bold text-white flex items-center gap-2">
             <svg class="h-5 w-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            Vehicle Specifications & Features
+            <span data-i18n="veh.specsTitle">Vehicle Specifications &amp; Features</span>
           </h2>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 text-sm border-t border-white/10 pt-4">
             <div class="flex justify-between py-2 border-b border-white/5">
-              <span class="text-neutral-400">Drivetrain</span>
+              <span data-i18n="veh.drivetrain" class="text-neutral-400">Drivetrain</span>
               <span id="specDrivetrain" class="font-medium text-white">Dual Motor AWD</span>
             </div>
             <div class="flex justify-between py-2 border-b border-white/5">
-              <span class="text-neutral-400">Odometer Mileage</span>
+              <span data-i18n="veh.mileage" class="text-neutral-400">Odometer Mileage</span>
               <span id="specMileage" class="font-medium text-white">12,000 mi</span>
             </div>
             <div class="flex justify-between py-2 border-b border-white/5">
-              <span class="text-neutral-400">Exterior Paint</span>
+              <span data-i18n="veh.exterior" class="text-neutral-400">Exterior Paint</span>
               <span id="specExterior" class="font-medium text-white">Stealth Grey</span>
             </div>
             <div class="flex justify-between py-2 border-b border-white/5">
-              <span class="text-neutral-400">Interior Theme</span>
+              <span data-i18n="veh.interior" class="text-neutral-400">Interior Theme</span>
               <span id="specInterior" class="font-medium text-white">All Black Premium</span>
             </div>
             <div class="flex justify-between py-2 border-b border-white/5">
-              <span class="text-neutral-400">Wheels & Tires</span>
+              <span data-i18n="veh.wheels" class="text-neutral-400">Wheels &amp; Tires</span>
               <span id="specWheels" class="font-medium text-white">19" Nova Wheels</span>
             </div>
             <div class="flex justify-between py-2 border-b border-white/5">
-              <span class="text-neutral-400">Autopilot Hardware</span>
+              <span data-i18n="veh.autopilot" class="text-neutral-400">Autopilot Hardware</span>
               <span id="specAutopilot" class="font-medium text-white">Full Self-Driving Capable</span>
             </div>
             <div class="flex justify-between py-2 border-b border-white/5">
-              <span class="text-neutral-400">Title Status</span>
+              <span data-i18n="veh.titleStatus" class="text-neutral-400">Title Status</span>
               <span id="specTitle" class="font-medium text-green-400">Clean Title (0 Accidents)</span>
             </div>
             <div class="flex justify-between py-2 border-b border-white/5">
-              <span class="text-neutral-400">Previous Owners</span>
+              <span data-i18n="veh.owners" class="text-neutral-400">Previous Owners</span>
               <span id="specOwners" class="font-medium text-white">1 Previous Owner</span>
             </div>
           </div>
@@ -170,8 +196,8 @@
           <div class="rounded-xl border border-white/10 bg-neutral-900 p-4 flex items-start gap-3">
             <svg class="h-5 w-5 text-green-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <div>
-              <p class="text-xs font-semibold text-white">Warranty & Inspection Status</p>
-              <p id="specWarranty" class="text-xs text-neutral-400 mt-0.5">Active Tesla Factory Warranty (4 yr / 50k mi) & 120-Point EV Inspection passed.</p>
+              <p data-i18n="veh.warrantyTitle" class="text-xs font-semibold text-white">Warranty &amp; Inspection Status</p>
+              <p id="specWarranty" class="text-xs text-neutral-400 mt-0.5">Active Tesla Factory Warranty (4 yr / 50k mi) &amp; 120-Point EV Inspection passed.</p>
             </div>
           </div>
         </div>
@@ -180,8 +206,8 @@
         <div class="rounded-2xl border border-white/10 bg-gradient-to-b from-neutral-900/60 to-neutral-950 p-6 space-y-6">
           <div class="flex items-center justify-between border-b border-white/10 pb-4">
             <div>
-              <h2 class="text-lg font-bold text-white">Financing Calculator</h2>
-              <p class="text-xs text-neutral-400">Customize your loan terms and down payment to view estimated monthly rates.</p>
+              <h2 data-i18n="veh.finTitle" class="text-lg font-bold text-white">Financing Calculator</h2>
+              <p data-i18n="veh.finSubtitle" class="text-xs text-neutral-400">Customize your loan terms and down payment to view estimated monthly rates.</p>
             </div>
             <span class="rounded bg-neutral-800 px-3 py-1 text-xs font-bold text-neutral-300">5.9% Est. APR</span>
           </div>
@@ -190,7 +216,7 @@
             <!-- Down payment slider -->
             <div>
               <div class="flex justify-between text-xs text-neutral-300 mb-2">
-                <span>Down Payment</span>
+                <span data-i18n="veh.downPayment">Down Payment</span>
                 <span id="downPaymentValue" class="font-bold text-white">$5,000</span>
               </div>
               <input id="downPaymentSlider" type="range" min="0" max="30000" step="500" value="5000" class="w-full accent-red-600 cursor-pointer" />
@@ -203,7 +229,7 @@
 
             <!-- Loan Term buttons -->
             <div>
-              <label class="block text-xs text-neutral-300 mb-2">Loan Term (Months)</label>
+              <label data-i18n="veh.loanTerm" class="block text-xs text-neutral-300 mb-2">Loan Term (Months)</label>
               <div class="grid grid-cols-4 gap-2" id="termButtonGroup">
                 <button type="button" data-term="36" class="term-btn rounded-lg border border-white/15 bg-neutral-900 py-2 text-xs font-semibold text-neutral-300 hover:border-white">36m</button>
                 <button type="button" data-term="48" class="term-btn rounded-lg border border-white/15 bg-neutral-900 py-2 text-xs font-semibold text-neutral-300 hover:border-white">48m</button>
@@ -216,11 +242,11 @@
           <!-- Calculator Output -->
           <div class="rounded-xl border border-white/10 bg-neutral-900/80 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <p class="text-xs text-neutral-400">Estimated Monthly Payment</p>
+              <p data-i18n="veh.estMonthly" class="text-xs text-neutral-400">Estimated Monthly Payment</p>
               <p id="calcMonthlyPayment" class="text-3xl font-extrabold text-white">$0 <span class="text-xs font-normal text-neutral-400">/ mo</span></p>
             </div>
             <button id="applyFinancingBtn" type="button" class="w-full sm:w-auto rounded-xl bg-white px-6 py-3 text-xs font-bold text-black transition hover:bg-neutral-200">
-              Apply for Pre-Approval
+              Contact listing dealer
             </button>
           </div>
         </div>
@@ -233,48 +259,48 @@
         <!-- Sticky Action Card -->
         <div class="sticky top-28 rounded-2xl border border-white/15 bg-neutral-900/90 p-6 space-y-6 backdrop-blur-md shadow-2xl">
           <div class="border-b border-white/10 pb-4">
-            <span class="text-xs uppercase tracking-wider text-neutral-400">Direct Purchase & Hold</span>
-            <h3 class="text-xl font-bold text-white mt-1">Reserve Vehicle Online</h3>
-            <p class="text-xs text-neutral-400 mt-1">Place a 100% refundable $250 reservation deposit to hold this vehicle for 48 hours.</p>
+            <span data-i18n="veh.priorityHold" class="text-xs uppercase tracking-wider text-neutral-400">Priority Vehicle Hold</span>
+            <h3 data-i18n="veh.reserveOnline" class="text-xl font-bold text-white mt-1">Reserve Vehicle Online</h3>
+            <p data-i18n="veh.reserveDesc" class="text-xs text-neutral-400 mt-1">Request a 48-hour courtesy hold—an EV advisor will confirm availability and coordinate next steps.</p>
           </div>
 
           <div class="space-y-3">
-            <button id="openReserveModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-sm font-bold text-white transition hover:bg-red-500 shadow-lg shadow-red-600/30">
+            <button id="openReserveModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-sm font-bold text-white transition hover:bg-red-500 shadow-lg shadow-red-600/30 disabled:cursor-not-allowed disabled:opacity-50">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-              Reserve for $250 Deposit
+              <span id="openReserveLabel" data-i18n="veh.requestHold">Request 48-Hour Hold</span>
             </button>
 
             <button id="openTestDriveModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-neutral-950 py-3 text-xs font-bold text-white transition hover:bg-white/10">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
-              Schedule Test Drive
+              <span data-i18n="veh.scheduleTestDrive">Schedule Test Drive</span>
             </button>
 
             <button id="openTradeInModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/10 py-2.5 text-xs text-neutral-300 hover:text-white hover:border-white/20 transition">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 4v12m0 0l4-4m-4 4l-4-4"/></svg>
-              Value Your Trade-In
+              <span data-i18n="veh.valueTradeIn">Value Your Trade-In</span>
             </button>
           </div>
 
           <div class="border-t border-white/10 pt-4 space-y-3 text-xs text-neutral-400">
             <div class="flex items-center gap-2.5">
               <svg class="h-4 w-4 text-green-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>7-Day / 500-Mile Return Guarantee</span>
+              <span data-i18n="veh.guarantee1">7-Day / 500-Mile Return Guarantee</span>
             </div>
             <div class="flex items-center gap-2.5">
               <svg class="h-4 w-4 text-green-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Nationwide Enclosed Delivery Available</span>
+              <span data-i18n="veh.guarantee2">Nationwide Enclosed Delivery Available</span>
             </div>
             <div class="flex items-center gap-2.5">
               <svg class="h-4 w-4 text-green-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Tesla Supercharging Account Transfer</span>
+              <span data-i18n="veh.guarantee3">Tesla Supercharging Account Transfer</span>
             </div>
           </div>
 
           <!-- Dealership Specialist Call Box -->
           <div class="rounded-xl border border-white/10 bg-neutral-950 p-4">
-            <p class="text-xs text-neutral-400">Questions about this vehicle?</p>
-            <p class="text-sm font-semibold text-white mt-1">Speak with EV Advisor</p>
-            <p class="text-xs text-red-500 font-mono mt-1 font-bold">+1 (800) 555-TSLA</p>
+            <p data-i18n="veh.questions" class="text-xs text-neutral-400">Questions about this vehicle?</p>
+            <p data-i18n="veh.speakAdvisor" class="text-sm font-semibold text-white mt-1">Speak with EV Advisor</p>
+            <a href="tel:+18587324418" class="inline-block text-xs text-red-500 hover:text-red-400 font-mono mt-1 font-bold">+1 (858) 732-4418</a>
           </div>
         </div>
 
@@ -287,9 +313,9 @@
       <div class="flex items-center justify-between mb-8">
         <div>
           <span class="mb-1 block h-0.5 w-5 bg-red-600"></span>
-          <h2 class="text-2xl font-bold text-white">Similar Tesla Vehicles</h2>
+          <h2 data-i18n="veh.similar" class="text-2xl font-bold text-white">Similar Tesla Vehicles</h2>
         </div>
-        <a href="inventory.html" class="text-xs text-red-500 hover:text-red-400 font-semibold">View All Inventory &rarr;</a>
+        <a href="inventory.html" data-i18n="veh.viewAllInv" class="text-xs text-red-500 hover:text-red-400 font-semibold">View All Inventory &rarr;</a>
       </div>
       <div id="similarGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
@@ -299,29 +325,29 @@
   <!-- TEST DRIVE MODAL -->
   <div id="testDriveModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="w-full max-w-md rounded-2xl border border-white/15 bg-neutral-900 p-6 shadow-2xl relative">
-      <button id="closeTestDriveModal" type="button" class="absolute top-4 right-4 text-neutral-400 hover:text-white">
+      <button id="closeTestDriveModal" type="button" aria-label="Close modal" class="absolute top-4 right-4 text-neutral-400 hover:text-white">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <h3 class="text-lg font-bold text-white">Schedule a Test Drive</h3>
-      <p id="tdVehicleName" class="text-xs text-neutral-400 mt-1">Experience this vehicle at your nearest showroom.</p>
+      <h3 data-i18n="veh.tdModalTitle" class="text-lg font-bold text-white">Schedule a Test Drive</h3>
+      <p id="tdVehicleName" data-i18n="veh.tdModalSub" class="text-xs text-neutral-400 mt-1">Experience this vehicle at your nearest showroom.</p>
 
       <form id="testDriveForm" class="mt-5 space-y-4" onsubmit="event.preventDefault(); submitTestDrive();">
         <div>
-          <label class="block text-xs text-neutral-300 mb-1">Full Name</label>
-          <input type="text" required placeholder="Elon Musk" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
+          <label for="tdName" data-i18n="veh.fullName" class="block text-xs text-neutral-300 mb-1">Full Name *</label>
+          <input id="tdName" type="text" required placeholder="Alex Morgan" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs text-neutral-300 mb-1">Email Address</label>
-          <input type="email" required placeholder="name@example.com" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
+          <label for="tdEmail" data-i18n="veh.emailAddr" class="block text-xs text-neutral-300 mb-1">Email Address *</label>
+          <input id="tdEmail" type="email" required placeholder="name@example.com" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs text-neutral-300 mb-1">Preferred Date</label>
-            <input type="date" required class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
+            <label for="tdDate" data-i18n="veh.prefDate" class="block text-xs text-neutral-300 mb-1">Preferred Date *</label>
+            <input id="tdDate" type="date" required class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs text-neutral-300 mb-1">Preferred Time</label>
-            <select class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none">
+            <label for="tdTime" data-i18n="veh.prefTime" class="block text-xs text-neutral-300 mb-1">Preferred Time</label>
+            <select id="tdTime" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none">
               <option>10:00 AM</option>
               <option>01:00 PM</option>
               <option>03:30 PM</option>
@@ -329,47 +355,46 @@
             </select>
           </div>
         </div>
-        <button type="submit" class="w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white hover:bg-red-500 transition">
+        <button id="tdSubmitBtn" type="submit" data-i18n="veh.tdConfirm" class="w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white hover:bg-red-500 transition disabled:opacity-60">
           Confirm Test Drive Booking
         </button>
       </form>
-      <div id="tdSuccess" class="hidden mt-4 rounded-lg bg-green-500/20 p-3 text-xs text-green-300 text-center">
-        Test Drive requested! An EV advisor will confirm your appointment shortly.
+      <div id="tdSuccess" class="hidden mt-4 rounded-lg bg-green-500/20 p-3 text-xs text-green-300 text-center space-y-1">
+        <p id="tdSuccessText">Test Drive requested! An EV advisor will confirm your appointment shortly.</p>
+        <a id="tdMailtoLink" href="#" class="hidden inline-block font-semibold text-white underline">Open in email app</a>
       </div>
     </div>
   </div>
 
-  <!-- RESERVATION MODAL -->
+  <!-- RESERVATION HOLD MODAL -->
   <div id="reserveModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="w-full max-w-md rounded-2xl border border-white/15 bg-neutral-900 p-6 shadow-2xl relative">
-      <button id="closeReserveModal" type="button" class="absolute top-4 right-4 text-neutral-400 hover:text-white">
+      <button id="closeReserveModal" type="button" aria-label="Close modal" class="absolute top-4 right-4 text-neutral-400 hover:text-white">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <h3 class="text-lg font-bold text-white">Reserve Vehicle (Hold Deposit)</h3>
-      <p id="resVehicleName" class="text-xs text-neutral-400 mt-1">A $250 refundable deposit holds this car for 48 hours.</p>
+      <h3 data-i18n="veh.resModalTitle" class="text-lg font-bold text-white">Request 48-Hour Vehicle Hold</h3>
+      <p id="resVehicleName" data-i18n="veh.resModalSub" class="text-xs text-neutral-400 mt-1">No online charge—our team confirms vehicle availability and sends your reservation agreement.</p>
 
       <form id="reserveForm" class="mt-5 space-y-4" onsubmit="event.preventDefault(); submitReserve();">
         <div>
-          <label class="block text-xs text-neutral-300 mb-1">Full Legal Name</label>
-          <input type="text" required placeholder="John Doe" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
+          <label for="resName" data-i18n="veh.fullLegalName" class="block text-xs text-neutral-300 mb-1">Full Legal Name *</label>
+          <input id="resName" type="text" required placeholder="Alex Morgan" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs text-neutral-300 mb-1">Phone Number</label>
-          <input type="tel" required placeholder="(555) 000-0000" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
+          <label for="resEmail" data-i18n="veh.emailAddr" class="block text-xs text-neutral-300 mb-1">Email Address *</label>
+          <input id="resEmail" type="email" required placeholder="name@example.com" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs text-neutral-300 mb-1">Payment Method</label>
-          <div class="rounded-lg border border-white/10 bg-neutral-950 p-3 text-xs text-neutral-400 flex items-center justify-between">
-            <span>Credit Card / Apple Pay / Google Pay</span>
-            <span class="text-white font-bold">$250.00</span>
-          </div>
+          <label for="resPhone" data-i18n="veh.phoneNum" class="block text-xs text-neutral-300 mb-1">Phone Number *</label>
+          <input id="resPhone" type="tel" required placeholder="(555) 000-0000" class="w-full rounded-lg border border-white/15 bg-neutral-950 px-3 py-2 text-xs text-white focus:border-red-600 focus:outline-none" />
         </div>
-        <button type="submit" class="w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white hover:bg-red-500 transition">
-          Pay $250 Deposit & Hold
+        <button id="resSubmitBtn" type="submit" data-i18n="veh.resConfirm" class="w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white hover:bg-red-500 transition disabled:opacity-60">
+          Submit 48-Hour Hold Request
         </button>
       </form>
-      <div id="resSuccess" class="hidden mt-4 rounded-lg bg-green-500/20 p-3 text-xs text-green-300 text-center">
-        Vehicle successfully held! Your reservation confirmation has been sent to your email.
+      <div id="resSuccess" class="hidden mt-4 rounded-lg bg-green-500/20 p-3 text-xs text-green-300 text-center space-y-1">
+        <p id="resSuccessText">Hold request received! Our advisor will contact you shortly to confirm.</p>
+        <a id="resMailtoLink" href="#" class="hidden inline-block font-semibold text-white underline">Open in email app</a>
       </div>
     </div>
   </div>
@@ -378,38 +403,61 @@
   <footer class="border-t border-white/10 bg-neutral-950 mt-16">
     <div class="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-end md:justify-between">
       <div>
-        <p class="text-sm font-semibold tracking-[0.2em]">TESLA MOTORS</p>
-        <p class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">DEALERSHIP</p>
+        <p class="text-sm font-semibold tracking-[0.2em]">NORTHCREST</p>
+        <p class="mt-1 text-[9px] tracking-[0.4em] text-neutral-400">AUTOMOTIVE</p>
       </div>
-      <nav class="flex gap-6 text-xs text-neutral-400">
-        <a href="home.html" class="hover:text-white">Home</a>
-        <a href="inventory.html" class="hover:text-white">Inventory</a>
-        <a href="about.html" class="hover:text-white">About Us</a>
-        <a href="contact.html" class="hover:text-white">Contact</a>
+      <nav aria-label="Footer" class="flex flex-wrap gap-6 text-xs text-neutral-400">
+        <a href="index.html" data-i18n="nav.home" class="hover:text-white">Home</a>
+        <a href="inventory.html" data-i18n="nav.inventory" class="hover:text-white">Inventory</a>
+        <a href="about.html" data-i18n="nav.about" class="hover:text-white">About Us</a>
+        <a href="contact.html" data-i18n="nav.contact" class="hover:text-white">Contact</a>
+        <a href="privacy.html" data-i18n="footer.privacy" class="hover:text-white">Privacy</a>
+        <a href="terms.html" data-i18n="footer.terms" class="hover:text-white">Terms</a>
       </nav>
+    </div>
+    <div class="border-t border-white/10">
+      <p data-i18n="footer.copyrightSimple" class="mx-auto max-w-7xl px-5 py-4 text-xs text-neutral-500 sm:px-8">&copy; 2026 Northcrest Automotive. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- SCRIPT -->
   <script>
+    (async function () {
+    // Mobile Navbar toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    if (menuBtn && menuPanel) {
+      menuBtn.addEventListener('click', () => {
+        const open = menuPanel.classList.toggle('hidden') === false;
+        menuBtn.setAttribute('aria-expanded', open);
+      });
+    }
+
+    await window.TESLA_INVENTORY_READY;
     const inventory = window.TESLA_INVENTORY || [];
     const urlParams = new URLSearchParams(window.location.search);
     const vehicleId = urlParams.get('id') || 'TS001';
 
     // Find vehicle
     let currentCar = inventory.find(v => v.id === vehicleId) || inventory[0];
+    if (!currentCar) {
+      document.getElementById('vTitle').textContent = 'Vehicle unavailable';
+      document.getElementById('vSubtitle').textContent = window.TESLA_INVENTORY_ERROR || 'No matching Tesla listing was found.';
+      return;
+    }
 
     const money = (n) => '$' + Number(n).toLocaleString('en-US');
 
     // Populate Data into Page
     if (currentCar) {
-      document.title = `${currentCar.brand} ${currentCar.model} ${currentCar.year} | Tesla Dealership`;
+      document.title = `${currentCar.brand} ${currentCar.model} ${currentCar.year} | Northcrest Automotive`;
       document.getElementById('breadcrumbModel').textContent = `${currentCar.year} ${currentCar.brand} ${currentCar.model} ${currentCar.variant || ''}`;
       document.getElementById('vYearBadge').textContent = currentCar.year;
       document.getElementById('vCategoryBadge').textContent = currentCar.category;
       document.getElementById('vConditionBadge').textContent = currentCar.condition;
       document.getElementById('vTitle').textContent = `${currentCar.brand} ${currentCar.model}`;
       document.getElementById('vSubtitle').textContent = currentCar.variant || currentCar.model;
+      document.getElementById('vDescription').textContent = currentCar.description || `${currentCar.year} ${currentCar.brand} ${currentCar.model} ${currentCar.variant || ''}.`;
       document.getElementById('vVin').textContent = currentCar.vin || '5YJ3E1EB8RF120934';
       document.getElementById('vStockId').textContent = currentCar.id;
       document.getElementById('vPrice').textContent = money(currentCar.price);
@@ -418,8 +466,13 @@
         document.getElementById('vOriginalPrice').textContent = money(currentCar.originalPrice);
       }
 
+      const mainImgEl = document.getElementById('vMainImage');
       if (currentCar.images && currentCar.images[0]) {
-        document.getElementById('vMainImage').src = currentCar.images[0];
+        mainImgEl.src = currentCar.images[0];
+        mainImgEl.alt = `${currentCar.year} ${currentCar.brand} ${currentCar.model}`;
+      } else {
+        const tFn = window.t || ((k) => k);
+        mainImgEl.parentElement.innerHTML = `<span class="text-sm text-neutral-500">${tFn('common.photoComingSoon')}</span>`;
       }
 
       // Specs
@@ -445,6 +498,22 @@
 
       document.getElementById('tdVehicleName').textContent = `${currentCar.year} ${currentCar.brand} ${currentCar.model} (${currentCar.id})`;
       document.getElementById('resVehicleName').textContent = `Hold deposit for ${currentCar.year} ${currentCar.brand} ${currentCar.model} ${currentCar.variant || ''}`;
+
+      // Availability badge
+      const availBadge = document.getElementById('vAvailBadge');
+      const avail = currentCar.availability || 'Available';
+      if (availBadge) {
+        if (avail === 'Available') {
+          availBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-3 py-0.5 text-xs font-medium text-green-400';
+          availBadge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-green-400"></span> Available';
+        } else if (avail === 'Reserved') {
+          availBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-0.5 text-xs font-medium text-amber-400';
+          availBadge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span> Reserved';
+        } else {
+          availBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-neutral-700/40 px-3 py-0.5 text-xs font-medium text-neutral-300';
+          availBadge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-neutral-400"></span> ${avail}`;
+        }
+      }
     }
 
     // Financing Calculator
@@ -484,53 +553,138 @@
 
     calculatePayment();
 
+    // Availability state for Reserve button & Financing / Trade-In links
+    const openReserveModalBtn = document.getElementById('openReserveModal');
+    const openReserveLabel = document.getElementById('openReserveLabel');
+    if (currentCar && currentCar.availability !== 'Available') {
+      openReserveModalBtn.disabled = true;
+      openReserveLabel.removeAttribute('data-i18n');
+      openReserveLabel.textContent = `Currently ${currentCar.availability}`;
+    }
+
+    const vehicleLabel = currentCar
+      ? `${currentCar.year} ${currentCar.brand} ${currentCar.model} (${currentCar.id})`
+      : 'Vehicle Inquiry';
+
+    document.getElementById('applyFinancingBtn').addEventListener('click', () => {
+      window.location.href = `contact.html?purpose=financing&vehicle=${encodeURIComponent(vehicleLabel)}`;
+    });
+    document.getElementById('openTradeInModal').addEventListener('click', () => {
+      window.location.href = `contact.html?purpose=trade-in&vehicle=${encodeURIComponent(vehicleLabel)}`;
+    });
+
     // Modals
     const testDriveModal = document.getElementById('testDriveModal');
     const reserveModal = document.getElementById('reserveModal');
     document.getElementById('openTestDriveModal').addEventListener('click', () => testDriveModal.classList.remove('hidden'));
     document.getElementById('closeTestDriveModal').addEventListener('click', () => testDriveModal.classList.add('hidden'));
-    document.getElementById('openReserveModal').addEventListener('click', () => reserveModal.classList.remove('hidden'));
+    openReserveModalBtn.addEventListener('click', () => reserveModal.classList.remove('hidden'));
     document.getElementById('closeReserveModal').addEventListener('click', () => reserveModal.classList.add('hidden'));
 
-    if (window.location.hash === '#reserve') {
+    if (window.location.hash === '#reserve' && currentCar && currentCar.availability === 'Available') {
       reserveModal.classList.remove('hidden');
     }
 
-    function submitTestDrive() {
-      document.getElementById('tdSuccess').classList.remove('hidden');
-      setTimeout(() => {
-        testDriveModal.classList.add('hidden');
-        document.getElementById('tdSuccess').classList.add('hidden');
-      }, 2000);
+    async function handleModalInquiry({ btnId, defaultText, successBoxId, successTextId, mailtoLinkId, formId, payload, successMsg }) {
+      const btn = document.getElementById(btnId);
+      const successBox = document.getElementById(successBoxId);
+      const successText = document.getElementById(successTextId);
+      const mailtoLink = document.getElementById(mailtoLinkId);
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await window.sendDealershipInquiry(payload);
+        if (res.mode === 'mailto') {
+          successText.textContent = 'Opening your email app to send to northcrestautomotive4@gmail.com.';
+          mailtoLink.href = res.mailtoUrl;
+          mailtoLink.classList.remove('hidden');
+          window.location.href = res.mailtoUrl;
+        } else {
+          successText.textContent = successMsg;
+          mailtoLink.classList.add('hidden');
+          document.getElementById(formId).reset();
+        }
+        successBox.classList.remove('hidden');
+      } catch (err) {
+        console.error('Modal inquiry failed:', err);
+        successText.textContent = 'Please email northcrestautomotive4@gmail.com to complete your request.';
+        mailtoLink.href = `mailto:northcrestautomotive4@gmail.com?subject=${encodeURIComponent('[Northcrest Automotive] ' + payload.form_type + ' - ' + payload.model)}`;
+        mailtoLink.classList.remove('hidden');
+        successBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = defaultText;
+      }
     }
 
-    function submitReserve() {
-      document.getElementById('resSuccess').classList.remove('hidden');
-      setTimeout(() => {
-        reserveModal.classList.add('hidden');
-        document.getElementById('resSuccess').classList.add('hidden');
-      }, 2000);
-    }
+    window.submitTestDrive = function () {
+      handleModalInquiry({
+        btnId: 'tdSubmitBtn',
+        defaultText: 'Confirm Test Drive Booking',
+        successBoxId: 'tdSuccess',
+        successTextId: 'tdSuccessText',
+        mailtoLinkId: 'tdMailtoLink',
+        formId: 'testDriveForm',
+        successMsg: 'Test Drive requested! An EV advisor will confirm your appointment shortly.',
+        payload: {
+          form_type: 'Test Drive Request',
+          from_name: document.getElementById('tdName').value.trim(),
+          from_email: document.getElementById('tdEmail').value.trim(),
+          model: vehicleLabel,
+          preferred_date: document.getElementById('tdDate').value,
+          preferred_time: document.getElementById('tdTime').value
+        }
+      });
+    };
+
+    window.submitReserve = function () {
+      handleModalInquiry({
+        btnId: 'resSubmitBtn',
+        defaultText: 'Submit 48-Hour Hold Request',
+        successBoxId: 'resSuccess',
+        successTextId: 'resSuccessText',
+        mailtoLinkId: 'resMailtoLink',
+        formId: 'reserveForm',
+        successMsg: 'Hold request received! Our advisor will contact you shortly to confirm.',
+        payload: {
+          form_type: '48-Hour Vehicle Hold Request',
+          from_name: document.getElementById('resName').value.trim(),
+          from_email: document.getElementById('resEmail').value.trim(),
+          phone: document.getElementById('resPhone').value.trim(),
+          model: vehicleLabel
+        }
+      });
+    };
 
     // Similar Vehicles Render
     const similarVehicles = inventory.filter(v => v.id !== currentCar.id).slice(0, 3);
     const similarGrid = document.getElementById('similarGrid');
-    similarGrid.innerHTML = similarVehicles.map(v => `
-      <article class="flex flex-col justify-between rounded-xl border border-white/10 bg-neutral-900/60 p-4 transition hover:border-white/25">
-        <div>
-          <a href="vehicle.html?id=${v.id}" class="flex h-36 items-center justify-center overflow-hidden rounded-lg bg-neutral-950 p-2">
-            ${v.images && v.images[0] ? `<img src="${v.images[0]}" alt="${v.model}" class="max-h-full object-contain" />` : ''}
+    function renderSimilarVehicles() {
+      const tFn = window.t || ((k) => k);
+      similarGrid.innerHTML = similarVehicles.map(v => `
+        <article class="flex flex-col justify-between rounded-xl border border-white/10 bg-neutral-900/60 p-4 transition hover:border-white/25">
+          <div>
+            <a href="vehicle.html?id=${v.id}" class="flex h-40 items-center justify-center overflow-hidden rounded-lg bg-neutral-950">
+              ${v.images && v.images[0]
+                ? `<img src="${v.images[0]}" alt="${v.model}" loading="lazy" class="h-full w-full object-cover" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\\'text-xs text-neutral-500\\'>${tFn('common.photoComingSoon')}</span>';" />`
+                : `<span class="text-xs text-neutral-500">${tFn('common.photoComingSoon')}</span>`
+              }
+            </a>
+            <span class="mt-3 block text-[10px] uppercase font-bold text-red-500">${v.category}</span>
+            <h4 class="text-sm font-bold text-white"><a href="vehicle.html?id=${v.id}">${v.brand} ${v.model} (${v.year})</a></h4>
+            <p class="text-xs text-neutral-400">${v.variant || ''}</p>
+            <p class="mt-2 text-base font-bold text-white">${money(v.price)}</p>
+          </div>
+          <a href="vehicle.html?id=${v.id}" class="mt-4 block rounded-lg border border-white/20 py-2 text-center text-xs font-semibold text-white hover:bg-white/10">
+            ${tFn('common.viewDetails')}
           </a>
-          <span class="mt-3 block text-[10px] uppercase font-bold text-red-500">${v.category}</span>
-          <h4 class="text-sm font-bold text-white"><a href="vehicle.html?id=${v.id}">${v.brand} ${v.model} (${v.year})</a></h4>
-          <p class="text-xs text-neutral-400">${v.variant || ''}</p>
-          <p class="mt-2 text-base font-bold text-white">${money(v.price)}</p>
-        </div>
-        <a href="vehicle.html?id=${v.id}" class="mt-4 block rounded-lg border border-white/20 py-2 text-center text-xs font-semibold text-white hover:bg-white/10">
-          View Specifications
-        </a>
-      </article>
-    `).join('');
+        </article>
+      `).join('');
+    }
+    renderSimilarVehicles();
+    window.addEventListener('northcrest:langchange', renderSimilarVehicles);
+    })();
   </script>
 </body>
 </html>
