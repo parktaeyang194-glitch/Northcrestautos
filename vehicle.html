@@ -265,12 +265,7 @@
           </div>
 
           <div class="space-y-3">
-            <a id="purchaseInvoiceBtn" href="#" class="w-full flex items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-sm font-bold text-white transition hover:bg-red-500 shadow-lg shadow-red-600/30">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <span id="purchaseInvoiceLabel" data-i18n="common.purchase">Purchase</span>
-            </a>
-
-            <button id="openReserveModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-neutral-950 py-3 text-xs font-bold text-white transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50">
+            <button id="openReserveModal" type="button" class="w-full flex items-center justify-center gap-2 rounded-xl bg-red-600 py-3.5 text-sm font-bold text-white transition hover:bg-red-500 shadow-lg shadow-red-600/30 disabled:cursor-not-allowed disabled:opacity-50">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
               <span id="openReserveLabel" data-i18n="veh.requestHold">Request 48-Hour Hold</span>
             </button>
@@ -558,19 +553,10 @@
 
     calculatePayment();
 
-    // Availability state for Purchase & Reserve buttons + Financing / Trade-In links
-    const purchaseInvoiceBtn = document.getElementById('purchaseInvoiceBtn');
-    const purchaseInvoiceLabel = document.getElementById('purchaseInvoiceLabel');
+    // Availability state for Reserve button & Financing / Trade-In links
     const openReserveModalBtn = document.getElementById('openReserveModal');
     const openReserveLabel = document.getElementById('openReserveLabel');
-    if (currentCar && window.buildVehicleInvoiceMailto) {
-      purchaseInvoiceBtn.href = window.buildVehicleInvoiceMailto(currentCar);
-    }
     if (currentCar && currentCar.availability !== 'Available') {
-      purchaseInvoiceBtn.classList.add('pointer-events-none', 'opacity-50');
-      purchaseInvoiceBtn.setAttribute('aria-disabled', 'true');
-      purchaseInvoiceLabel.removeAttribute('data-i18n');
-      purchaseInvoiceLabel.textContent = `Currently ${currentCar.availability}`;
       openReserveModalBtn.disabled = true;
       openReserveLabel.removeAttribute('data-i18n');
       openReserveLabel.textContent = `Currently ${currentCar.availability}`;
